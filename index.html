@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a8ed6">
+<title>Piscina Sem Piscineiro · Piscinão</title>
+<meta name="description" content="Aprenda a ordem certa para cuidar da sua piscina sozinho, em 15 minutos por semana. Curso com aulas 3D do Piscinão Soluções.">
+<meta property="og:title" content="Piscina Sem Piscineiro · Piscinão">
+<meta property="og:description" content="Piscina cristalina sem pagar piscineiro. Não é falta de produto, é a ordem errada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0a76c9; --azul-esc:#063d6b; --azul-noite:#052c4e; --agua:#2bb6e8; --agua-cl:#e3f6fd;
+    --sol:#ffc928; --laranja:#ff7a1a; --laranja-esc:#e2600a; --coral:#ff5a4e; --verde:#1fae6b;
+    --texto:#123049; --cinza:#536a7f; --linha:#dbe6ef; --fundo-2:#f3f9fd;
+    --raio:20px; --sombra:0 10px 28px rgba(6,61,107,.12);
+  }
+
+  /* ===== base: pensada primeiro para o celular ===== */
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:#fff; color:var(--texto); font-family:'Nunito',system-ui,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  img{ max-width:100%; height:auto; display:block; }
+  a{ color:inherit; }
+  h1,h2,h3{ font-family:'Baloo 2',system-ui,sans-serif; line-height:1.08; margin:0; color:var(--azul-esc); }
+  h2{ font-size:clamp(28px,7vw,44px); }
+  h3{ font-size:21px; }
+  p{ margin:0 0 12px; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 18px; }
+  section{ padding:52px 0; }
+  .center{ text-align:center; }
+  .tag{ display:inline-block; background:var(--sol); color:var(--azul-esc); font-weight:800; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:99px; margin-bottom:12px; }
+  .lead{ font-size:18px; color:var(--cinza); max-width:620px; margin:12px auto 0; }
+  .hl{ color:var(--azul); }
+
+  .btn{ display:flex; width:100%; min-height:54px; align-items:center; justify-content:center; gap:8px; background:var(--laranja); color:#fff; text-decoration:none; text-align:center;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:19px; line-height:1.1; padding:12px 24px; border-radius:16px; box-shadow:0 5px 0 var(--laranja-esc); border:0; cursor:pointer; transition:transform .12s, box-shadow .12s; }
+  .btn:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--laranja-esc); }
+  .btn.azul{ background:var(--azul); box-shadow:0 5px 0 var(--azul-esc); }
+  .btn.sol{ background:var(--sol); color:var(--azul-esc); box-shadow:0 5px 0 #d9a400; }
+  .btn.claro{ background:#fff; color:var(--azul-esc); box-shadow:0 5px 0 #b9d6ea; border:2px solid var(--linha); }
+
+  /* topo */
+  header{ background:#fff; border-bottom:1px solid var(--linha); }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:21px; color:var(--azul-esc); text-decoration:none; }
+  .logo .bola{ width:34px; height:34px; border-radius:50%; background:conic-gradient(var(--coral) 0 25%,#fff 0 50%,var(--coral) 0 75%,#fff 0); position:relative; box-shadow:0 2px 0 rgba(6,61,107,.2); }
+  .logo .bola::after{ content:""; position:absolute; inset:10px; border-radius:50%; background:var(--agua); }
+  .logo small{ display:block; font-family:'Nunito',sans-serif; font-weight:700; font-size:10px; color:var(--cinza); letter-spacing:.1em; margin-top:-5px; }
+  header .btn{ display:none; }
+
+  /* hero */
+  .hero{ position:relative; overflow:hidden; color:#fff; padding:30px 0 70px; text-align:center;
+    background:linear-gradient(180deg,#43c6f0 0%,#1a8ed6 60%,#0b62ad 100%); }
+  .hero::before{ content:""; position:absolute; inset:0; opacity:.45;
+    background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px); background-size:40px 40px; }
+  .onda{ position:absolute; left:0; bottom:-1px; width:100%; height:44px; }
+  .hero-grid{ position:relative; z-index:1; display:grid; gap:30px; align-items:center; }
+  .hero h1{ color:#fff; font-size:clamp(38px,10vw,66px); text-shadow:0 4px 0 rgba(6,61,107,.3); }
+  .hero h1 span{ color:var(--sol); }
+  .hero .lead{ color:#eefaff; margin:14px auto 22px; font-size:18px; }
+  .hero .lead b{ color:#fff; }
+  .acoes{ display:flex; flex-direction:column; gap:10px; max-width:420px; margin:0 auto; }
+  .link-gratis{ display:block; color:#fff; font-weight:800; text-decoration:underline; text-underline-offset:4px; padding:10px; }
+  .confianca{ list-style:none; padding:0; margin:14px 0 0; display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; font-size:14px; font-weight:800; color:#e3f4ff; }
+
+  /* celular com piscina (o vídeo entra aqui) */
+  .celular{ width:min(210px,58vw); aspect-ratio:9/18; margin:0 auto; border-radius:34px; background:#0d1b2a; padding:9px; box-shadow:0 24px 50px rgba(3,30,60,.45); transform:rotate(3deg); }
+  .tela{ position:relative; width:100%; height:100%; border-radius:26px; overflow:hidden; container-type:inline-size;
+    background-color:#1593d6; background-image:linear-gradient(rgba(255,255,255,.35) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.35) 2px,transparent 2px),linear-gradient(180deg,#5fd3f5,#1593d6);
+    background-size:13% 13%,13% 13%,100% 100%; }
+  .tela video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:3; }
+  .caustica{ position:absolute; inset:-40%; background:
+      radial-gradient(ellipse 60px 18px at 30% 30%,rgba(255,255,255,.5),transparent 70%),
+      radial-gradient(ellipse 80px 20px at 70% 45%,rgba(255,255,255,.4),transparent 70%),
+      radial-gradient(ellipse 50px 14px at 45% 70%,rgba(255,255,255,.45),transparent 70%);
+    animation:onda 7s ease-in-out infinite alternate; }
+  @keyframes onda{ to{ transform:translate(30px,40px) rotate(8deg); } }
+  .boia{ position:absolute; width:42cqw; height:42cqw; left:50%; top:40%; margin:-21cqw 0 0 -21cqw; border-radius:50%;
+    background:conic-gradient(var(--coral) 0 25%,#fff 0 50%,var(--coral) 0 75%,#fff 0); box-shadow:0 12px 0 rgba(6,61,107,.25); animation:boiar 3.2s ease-in-out infinite; }
+  .boia::after{ content:""; position:absolute; inset:12cqw; border-radius:50%; background:#2aa9e4; box-shadow:inset 0 4px 8px rgba(0,0,0,.25); }
+  @keyframes boiar{ 0%,100%{ transform:translateY(0) rotate(-6deg); } 50%{ transform:translateY(-8px) rotate(8deg); } }
+  .legenda{ position:absolute; left:6%; right:6%; bottom:16%; text-align:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px; font-size:10cqw; line-height:1.05; color:#fff;
+    text-shadow:0 3px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000; z-index:2; transition:opacity .3s; }
+  .legenda b{ color:var(--sol); }
+  .selo-views{ position:absolute; top:7%; left:8%; z-index:4; background:rgba(0,0,0,.55); color:#fff; font-weight:800; font-size:12px; padding:4px 9px; border-radius:99px; }
+
+  /* prova */
+  .prova{ padding:22px 0 0; }
+  .prova p{ margin:0 auto; max-width:620px; text-align:center; color:var(--cinza); font-weight:700; font-size:16px; }
+  .prova b{ color:var(--azul-esc); }
+
+  /* dores */
+  .dores{ list-style:none; padding:0; margin:24px auto 0; max-width:640px; display:grid; gap:10px; text-align:left; }
+  .dores li{ display:flex; gap:14px; align-items:center; background:var(--fundo-2); border-radius:16px; padding:14px 16px; font-weight:700; font-size:16.5px; line-height:1.35; }
+  .dores li span{ flex:none; font-size:26px; }
+  .virada{ max-width:620px; margin:22px auto 0; background:var(--azul-esc); color:#d6e9f7; border-radius:var(--raio); padding:20px; font-size:17.5px; }
+  .virada b{ color:var(--sol); }
+
+  /* pronto-socorro */
+  .sos-sec{ background:var(--fundo-2); }
+  .sos{ max-width:760px; margin:24px auto 0; text-align:left; }
+  .sos-cores{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+  .sos-btn{ display:flex; align-items:center; gap:10px; min-height:50px; border:2px solid var(--linha); background:#fff; color:var(--azul-esc); font:800 16px 'Nunito',sans-serif; padding:6px 12px 6px 8px; border-radius:14px; cursor:pointer; text-align:left; }
+  .sos-btn::before{ content:""; flex:none; width:26px; height:26px; border-radius:50%; background:var(--c); border:2px solid var(--azul-esc); }
+  .sos-btn.ativo{ border-color:var(--azul); background:var(--agua-cl); box-shadow:inset 0 0 0 1px var(--azul); }
+  .sos-painel{ background:#fff; border-radius:var(--raio); padding:12px; box-shadow:var(--sombra); display:grid; gap:14px; }
+  .sos-pisc{ border-radius:14px; overflow:hidden; }
+  .sos-vis{ display:grid; gap:12px; }
+  .sos-vis .btn{ display:flex; width:100%; }
+  .sos-txt{ padding:0 6px 8px; }
+  .sos-painel h3{ font-size:23px; margin-bottom:6px; }
+  .sos-painel .causa{ color:var(--cinza); }
+  .sos-painel .faca{ background:#ddf6ea; border-radius:14px; padding:12px 14px; margin:0 0 12px; color:#0f5a36; }
+  .sos-painel .aula{ display:inline-block; background:var(--agua-cl); color:var(--azul); font-weight:800; font-size:14px; padding:6px 12px; border-radius:99px; }
+  .sos-aviso{ text-align:center; color:var(--cinza); font-size:15px; margin:14px 0 0; }
+
+  /* como funciona */
+  .passos{ list-style:none; padding:0; margin:24px auto 0; max-width:640px; display:grid; gap:12px; text-align:left; counter-reset:p; }
+  .passos li{ display:grid; grid-template-columns:44px 1fr; gap:0 14px; align-items:start; }
+  .passos li::before{ counter-increment:p; content:counter(p); grid-row:span 2; width:44px; height:44px; border-radius:50%; background:var(--azul); color:#fff; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:22px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 0 var(--azul-esc); }
+  .passos b{ font-family:'Baloo 2',sans-serif; font-size:20px; color:var(--azul-esc); line-height:1.2; padding-top:2px; }
+  .passos span{ color:var(--cinza); font-size:16px; }
+
+  /* calculadora */
+  .calc-sec{ background:var(--azul-noite); color:#fff; }
+  .calc-sec h2{ color:#fff; }
+  .calc-sec .lead{ color:#b9d8ee; }
+  .calc{ max-width:520px; margin:24px auto 0; background:#0b3c66; border-radius:var(--raio); padding:22px; text-align:left; }
+  .calc-topo{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .calc-topo label{ font-weight:800; }
+  .calc-topo output{ font-family:'Baloo 2',sans-serif; font-size:34px; font-weight:800; color:var(--sol); line-height:1; }
+  input[type=range]{ width:100%; margin:16px 0 6px; accent-color:var(--sol); height:32px; }
+  .calc-escala{ display:flex; justify-content:space-between; font-size:13px; color:#9fc3df; }
+  .economia{ margin-top:16px; background:#fff; color:var(--texto); border-radius:16px; padding:18px; text-align:center; }
+  .economia small{ display:block; font-weight:800; color:#137a4a; letter-spacing:.06em; text-transform:uppercase; font-size:12px; }
+  .economia strong{ display:block; font-family:'Baloo 2',sans-serif; font-size:46px; color:#0f6b40; line-height:1.1; }
+  .economia span{ display:block; font-size:14px; color:var(--cinza); margin-top:4px; }
+  .calc .btn-calc{ display:flex; width:100%; margin-top:16px; }
+  .calc-fonte{ font-size:13px; color:#9fc3df; margin:16px 0 0; }
+
+  /* quem ensina */
+  .loja{ display:grid; gap:22px; align-items:center; }
+  .loja img{ border-radius:var(--raio); box-shadow:var(--sombra); width:100%; max-height:240px; object-fit:cover; }
+  .loja p{ color:var(--cinza); }
+  .loja-cta{ display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+
+  /* planos */
+  .planos-sec{ background:linear-gradient(180deg,#e3f6fd,#fff); }
+  .planos{ display:grid; gap:18px; margin:26px auto 0; max-width:460px; text-align:left; }
+  .plano{ background:#fff; border:2px solid var(--linha); border-radius:24px; padding:24px 20px; display:flex; flex-direction:column; position:relative; }
+  .plano.destaque{ order:-1; border:3px solid var(--laranja); box-shadow:0 18px 44px rgba(255,122,26,.2); margin-top:8px; }
+  .fita{ position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:var(--laranja); color:#fff; font-weight:800; font-size:13px; letter-spacing:.06em; padding:5px 14px; border-radius:99px; white-space:nowrap; }
+  .plano h3{ font-size:26px; }
+  .plano .pra{ color:var(--cinza); font-size:15.5px; margin:2px 0 12px; font-weight:700; }
+  .preco-de{ font-size:15px; font-weight:800; color:var(--cinza); margin:0 0 4px; }
+  .preco-de s{ color:#e02424; font-size:21px; text-decoration:line-through 2.5px #e02424; margin:0 3px; }
+  .preco{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:50px; line-height:1; color:#0f9d58; }
+  .preco small{ font-size:22px; vertical-align:top; position:relative; top:6px; margin-right:2px; }
+  .preco-obs{ font-size:14px; color:var(--cinza); margin:4px 0 14px; font-weight:700; }
+  .preco-de, .preco, .preco-obs{ text-align:center; }
+  .plano ul{ list-style:none; padding:0; margin:0 0 14px; flex:1; }
+  .plano li{ padding:7px 0 7px 28px; position:relative; font-size:16px; border-bottom:1px dashed var(--linha); line-height:1.35; }
+  .plano li:last-child{ border:0; }
+  .plano li::before{ content:"✓"; position:absolute; left:2px; top:6px; color:var(--verde); font-weight:800; }
+  .plano li.top{ font-weight:800; color:var(--azul-esc); }
+  .aulas{ margin:0 0 16px; background:var(--fundo-2); border-radius:14px; padding:0 14px; }
+  .aulas summary{ cursor:pointer; list-style:none; font-weight:800; font-size:15px; color:var(--azul); padding:12px 24px 12px 0; position:relative; }
+  .aulas summary::-webkit-details-marker{ display:none; }
+  .aulas summary::after{ content:"+"; position:absolute; right:0; top:6px; font-size:24px; transition:transform .2s; }
+  .aulas[open] summary::after{ transform:rotate(45deg); }
+  .aulas ol{ margin:0; padding:0 0 12px 22px; font-size:14.5px; color:var(--texto); }
+  .aulas ol li{ border:0; padding:3px 0; }
+  .aulas ol li::before{ content:none; }
+  .aulas .ant{ font-size:14px; font-weight:800; color:var(--cinza); margin:0 0 6px; }
+  .upgrade{ color:var(--cinza); font-size:15px; margin:16px 0 0; }
+
+  /* faq */
+  .faq-sec{ background:var(--fundo-2); }
+  .faq{ max-width:760px; margin:24px auto 0; text-align:left; }
+  .faq details{ background:#fff; border-radius:16px; margin-bottom:10px; padding:0 18px; }
+  .faq summary{ cursor:pointer; list-style:none; font-weight:800; font-size:17px; line-height:1.35; padding:16px 30px 16px 0; position:relative; color:var(--azul-esc); }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; position:absolute; right:0; top:10px; font-size:26px; color:var(--azul); transition:transform .2s; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ padding-bottom:16px; margin:0; color:var(--cinza); }
+
+  /* guia grátis */
+  .gratis{ display:grid; gap:22px; align-items:center; background:linear-gradient(135deg,#fff4cc,#ffe48a); border-radius:26px; padding:26px 20px; text-align:center; }
+  .capa-pdf{ width:150px; aspect-ratio:210/297; margin:0 auto; border-radius:10px; overflow:hidden; position:relative; transform:rotate(-4deg); box-shadow:0 18px 30px rgba(120,80,0,.3);
+    background:linear-gradient(180deg,#46c8f0,#0b5ea8); color:#fff; padding:14px; text-align:left; }
+  .capa-pdf .m{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:9px; letter-spacing:.06em; margin-top:20px; }
+  .capa-pdf .t{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px; line-height:1; margin-top:10px; position:relative; }
+  .capa-pdf .t span{ color:var(--sol); }
+  .capa-pdf .g{ position:absolute; right:10px; top:10px; background:var(--sol); color:var(--azul-esc); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:10px; padding:2px 7px; border-radius:5px; transform:rotate(5deg); }
+  .capa-pdf .b{ position:absolute; right:-24px; bottom:18px; width:80px; height:80px; border-radius:50%; background:conic-gradient(var(--coral) 0 25%,#fff 0 50%,var(--coral) 0 75%,#fff 0); }
+  .capa-pdf .b::after{ content:""; position:absolute; inset:24px; border-radius:50%; background:#1b7cc4; }
+  .gratis h2{ font-size:clamp(26px,6vw,38px); }
+  .gratis p{ color:#5b4a12; margin:10px 0 18px; }
+  .gratis small{ display:block; margin-top:10px; font-size:14px; color:#6b5a1e; }
+
+  footer{ background:var(--azul-noite); color:#9fc3df; font-size:14px; padding:26px 0 calc(96px + env(safe-area-inset-bottom)); text-align:center; }
+  footer a{ color:#fff; }
+
+  /* barra fixa no celular */
+  .barra{ position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--linha); box-shadow:0 -8px 24px rgba(6,61,107,.12);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:space-between; gap:12px; transform:translateY(110%); transition:transform .25s; }
+  .barra.on{ transform:none; }
+  .barra b{ font-family:'Baloo 2',sans-serif; font-size:19px; color:var(--azul-esc); display:block; line-height:1.1; }
+  .barra small{ color:var(--cinza); font-weight:700; font-size:13px; }
+  .barra b s{ color:#e02424; font-size:15px; text-decoration:line-through 2px #e02424; }
+  .barra b .por{ color:#0f9d58; }
+  .barra .btn{ width:auto; min-height:46px; font-size:17px; padding:8px 22px; box-shadow:0 4px 0 var(--laranja-esc); }
+
+  /* ===== piscina 2D (desenhada pelo script) ===== */
+  .pisc{ width:100%; height:auto; display:block; }
+  .pisc .a-top{ stop-color:var(--a); transition:stop-color .5s; }
+  .pisc .a-bot{ stop-color:var(--b); transition:stop-color .5s; }
+  .pisc .fundo{ opacity:var(--fundo); transition:opacity .5s; }
+  .pisc .luz{ opacity:var(--luz); transition:opacity .5s; }
+  .pisc .nevoa{ fill:var(--nc); opacity:var(--nevoa); transition:opacity .5s, fill .5s; }
+  .pisc .algas{ opacity:var(--algas); transition:opacity .5s; }
+  .pisc .espuma{ opacity:var(--espuma); transition:opacity .5s; }
+  .pisc .cheiro{ opacity:var(--cheiro); transition:opacity .5s; }  .pisc .ondas{ animation:ondas 5s ease-in-out infinite alternate; }
+  @keyframes ondas{ to{ transform:translate(12px,6px); } }
+  .pisc .boia2{ animation:boia2 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes boia2{ 50%{ transform:translateY(-3px) rotate(12deg); } }
+  .pisc .vapor{ animation:vapor 2.4s ease-in-out infinite; }
+  .pisc .vapor:nth-child(2){ animation-delay:.8s; } .pisc .vapor:nth-child(3){ animation-delay:1.6s; }
+  @keyframes vapor{ 0%{ transform:translateY(8px); opacity:0; } 40%{ opacity:1; } 100%{ transform:translateY(-12px); opacity:0; } }
+
+  /* ===== antes e depois ===== */
+  .ad-abas{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:20px 0 14px; }
+  .ad-aba{ min-height:42px; border:2px solid var(--linha); background:#fff; color:var(--azul-esc); font:800 15px 'Nunito',sans-serif; padding:6px 16px; border-radius:99px; cursor:pointer; }
+  .ad-aba.ativo{ background:var(--azul-esc); border-color:var(--azul-esc); color:#fff; }
+  .ad{ --pos:50%; position:relative; max-width:760px; margin:0 auto; aspect-ratio:1200/750; border-radius:var(--raio); overflow:hidden; box-shadow:var(--sombra); background:#f0e3c6;
+    touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; }
+  .ad-img{ position:absolute; inset:0; }
+  .ad-img svg, .ad-img img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .ad-depois{ clip-path:inset(0 0 0 var(--pos)); }
+  .ad-rot{ position:absolute; top:10px; background:rgba(6,61,107,.88); color:#fff; font-weight:800; font-size:12px; letter-spacing:.08em; padding:4px 10px; border-radius:99px; pointer-events:none; }
+  .ad-rot.esq{ left:10px; } .ad-rot.dir{ right:10px; background:var(--verde); }
+  .ad-linha{ position:absolute; top:0; bottom:0; left:var(--pos); width:4px; margin-left:-2px; background:#fff; box-shadow:0 0 0 1px rgba(6,61,107,.2); pointer-events:none; }
+  .ad-puxador{ position:absolute; top:50%; left:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:#fff; box-shadow:0 4px 14px rgba(6,61,107,.35); display:flex; align-items:center; justify-content:center; pointer-events:auto; }
+  .ad-legenda{ font-weight:800; color:var(--azul-esc); margin:14px 0 2px; }
+  .ad-obs{ font-size:13px; color:var(--cinza); margin:0; }
+
+  /* celular pequeno: cartão um pouco mais justo, para caber inteiro na tela com o botão de comprar */
+  @media (max-width:380px){
+    .plano{ padding:20px 16px; }
+    .plano li{ padding:5px 0 5px 26px; font-size:15.5px; }
+    .plano li::before{ top:4px; }
+    .preco-obs{ margin:4px 0 10px; }
+    .aulas{ margin-bottom:12px; }
+  }
+
+  /* ===== telas maiores ===== */
+  @media (min-width:640px){
+    .btn{ display:inline-flex; width:auto; }
+    .plano .btn{ display:flex; width:100%; }
+    .acoes{ flex-direction:row; align-items:center; justify-content:center; max-width:none; }
+    .loja-cta{ flex-direction:row; flex-wrap:wrap; }
+    .sos-cores{ grid-template-columns:repeat(3,1fr); }
+    .gratis{ grid-template-columns:180px 1fr; text-align:left; padding:34px; }
+    .capa-pdf{ width:170px; }
+  }
+  @media (min-width:900px){
+    section{ padding:80px 0; }
+    .wrap{ padding:0 24px; }
+    header{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); }
+    header .wrap{ height:66px; }
+    header .btn{ display:inline-flex; min-height:0; font-size:16px; padding:9px 18px; box-shadow:0 4px 0 var(--laranja-esc); }
+    .hero{ text-align:left; padding:60px 0 100px; }
+    .hero-grid{ grid-template-columns:1.2fr .8fr; gap:48px; }
+    .hero .lead{ margin-left:0; font-size:20px; }
+    .acoes{ justify-content:flex-start; }
+    .confianca{ justify-content:flex-start; }
+    .celular{ width:280px; border-radius:42px; padding:12px; }
+    .tela{ border-radius:32px; }
+    .dores{ grid-template-columns:repeat(3,1fr); max-width:none; }
+    .dores li{ flex-direction:column; text-align:center; padding:22px 18px; }
+    .passos{ grid-template-columns:repeat(3,1fr); max-width:none; gap:24px; }
+    .passos li{ grid-template-columns:1fr; gap:10px; background:var(--fundo-2); border-radius:var(--raio); padding:24px; }
+    .passos li::before{ grid-row:auto; }
+    .calc{ max-width:620px; padding:30px; }
+    .loja{ grid-template-columns:1fr 1fr; gap:44px; }
+    .loja img{ max-height:none; }
+    .planos{ grid-template-columns:repeat(3,1fr); max-width:none; align-items:stretch; }
+    .plano.destaque{ order:0; margin-top:0; transform:translateY(-10px); }
+    .sos{ max-width:900px; }
+    .sos-cores{ display:flex; flex-wrap:wrap; justify-content:center; }
+    .sos-btn{ min-height:46px; border-radius:99px; }
+    .sos-painel{ grid-template-columns:1.05fr 1fr; align-items:center; gap:26px; padding:16px; }
+    .sos-txt{ padding:0 10px 0 0; }
+    .barra{ display:none; }
+    footer{ padding-bottom:28px; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="pDeck" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#f0e3c6"/><path d="M0 .75H48 M.75 0V48 M24 24H48 M24 24V48" stroke="#e0cda3" stroke-width="1.5" fill="none"/></pattern>
+    <pattern id="pGrama" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#8acb63"/><path d="M4 14l2-5 2 5 M13 7l2-5 2 5" stroke="#6fb24b" stroke-width="1.5" fill="none"/></pattern>
+    <pattern id="pPiso" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0V16H0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></pattern>
+    <linearGradient id="gSombra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#063d6b" stop-opacity=".3"/><stop offset=".32" stop-color="#063d6b" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo"><span class="bola"></span><span>Piscinão<small>SOLUÇÕES</small></span></a>
+    <a class="btn" href="#planos">Ver planos</a>
+  </div>
+</header>
+
+<!-- 1. TOPO -->
+<section class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Curso online</span>
+      <h1>Piscina cristalina <span>sem pagar piscineiro.</span></h1>
+      <p class="lead"><b>Não é falta de produto. É a ordem errada.</b> Aprenda a ordem certa com aulas em 3D e cuide da sua piscina em 15 minutos por semana.</p>
+      <div class="acoes">
+        <a class="btn" href="#planos">Quero aprender</a>
+        <a class="link-gratis" href="#guia-gratis">ou baixe o guia grátis</a>
+      </div>
+      <ul class="confianca">
+        <li>⚡ Acesso na hora</li>
+        <li>📱 Assiste no celular</li>
+      </ul>
+    </div>
+    <div class="celular" aria-hidden="true">
+      <div class="tela">
+        <!-- Para usar o vídeo de verdade, coloque o arquivo "video-funil.mp4" nesta pasta. Se ele não existir, aparece a piscina animada. -->
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="video-funil.mp4" type="video/mp4" onerror="this.parentNode.remove()">
+        </video>
+        <div class="caustica"></div>
+        <div class="boia"></div>
+        <div class="selo-views" id="seloViews">👁 204 mil</div>
+        <div class="legenda" id="legenda">FIBRA OU <b>ALVENARIA?</b></div>
+      </div>
+    </div>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#fff"/></svg>
+</section>
+
+<!-- 2. PROVA -->
+<div class="prova">
+  <div class="wrap">
+    <p>Nossos vídeos 3D já passaram de <b>500 mil visualizações</b> no <a href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">@piscinaosolucoes</a>. O curso explica do mesmo jeito.</p>
+  </div>
+</div>
+
+<!-- 3. DOR -->
+<section>
+  <div class="wrap center">
+    <h2>Parece com você?</h2>
+    <ul class="dores">
+      <li><span>🟢</span>Joga cloro, algicida e clarificante, e a água continua verde.</li>
+      <li><span>⚖️</span>Corrige o pH e a alcalinidade sobe. Ou o contrário.</li>
+      <li><span>💸</span>Paga piscineiro todo mês e não sabe o que ele faz.</li>
+    </ul>
+    <p class="virada">A culpa não é sua: cada vídeo ensina de um jeito. <b>No curso, você aprende uma ordem só, do começo ao fim.</b></p>
+  </div>
+</section>
+
+<!-- 4. ANTES E DEPOIS -->
+<section id="antes-depois" style="padding-top:0">
+  <div class="wrap center">
+    <span class="tag">Antes e depois</span>
+    <h2>Da água verde à <span class="hl">cristalina</span></h2>
+    <p class="lead">Arraste a barra e veja a diferença que a ordem certa faz.</p>
+    <div class="ad-abas" id="adAbas"></div>
+    <div class="ad" id="ad">
+      <div class="ad-img" id="adAntes"></div>
+      <div class="ad-img ad-depois" id="adDepois"></div>
+      <span class="ad-rot esq">ANTES</span><span class="ad-rot dir">DEPOIS</span>
+      <div class="ad-linha"><span class="ad-puxador" id="adPuxador" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#063d6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+    <p class="ad-legenda" id="adLegenda"></p>
+    <p class="ad-obs" id="adObs">Imagens 3D ilustrativas. O passo a passo para chegar nisso está no curso.</p>
+  </div>
+</section>
+
+<!-- 5. COMO FUNCIONA -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><b>Assista às aulas em 3D</b><span>Você vê a água passando pela bomba e pelo filtro e entende o porquê de cada coisa.</span></li>
+      <li><b>Siga a ordem certa</b><span>A calculadora diz quanto de cada produto usar nos litros da sua piscina.</span></li>
+      <li><b>Mantenha em 15 minutos</b><span>Um checklist por semana para colar na casa de máquinas.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. PRONTO-SOCORRO -->
+<section class="sos-sec" id="pronto-socorro">
+  <div class="wrap center">
+    <span class="tag">Teste grátis</span>
+    <h2>Qual a cor da <span class="hl">sua água?</span></h2>
+    <p class="lead">Toque na cor mais parecida com a da sua piscina e veja o que fazer primeiro.</p>
+    <div class="sos">
+      <div class="sos-cores">
+        <button class="sos-btn ativo" data-i="0" style="--c:#3f9e5a">Verde</button>
+        <button class="sos-btn" data-i="1" style="--c:#8fb9c6">Turva</button>
+        <button class="sos-btn" data-i="2" style="--c:#d6e6eb">Leitosa</button>
+        <button class="sos-btn" data-i="3" style="--c:#b08a4c">Marrom</button>
+        <button class="sos-btn" data-i="4" style="--c:#45bde9">Cheiro forte</button>
+        <button class="sos-btn" data-i="5" style="--c:#6fd6f7">Espuma</button>
+      </div>
+      <div class="sos-painel" aria-live="polite">
+        <div class="sos-vis">
+          <div class="sos-pisc" id="sosPisc"></div>
+          <a class="btn" href="#planos">Resolver</a>
+        </div>
+        <div class="sos-txt">
+          <h3 id="sosT">Água verde</h3>
+          <p class="causa" id="sosCausa">São algas. O cloro parou de agir, quase sempre porque o pH está alto.</p>
+          <p class="faca"><b>Faça primeiro:</b> <span id="sosFaca">acerte a alcalinidade, depois o pH, e só então coloque o cloro forte (supercloração). Escove as paredes e deixe o filtro ligado.</span></p>
+          <span class="aula" id="sosAula">Passo a passo completo no Resgate 24h</span>
+        </div>
+      </div>
+      <p class="sos-aviso">Antes de tudo, meça a água com uma fita de teste.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CALCULADORA -->
+<section class="calc-sec" id="calculadora">
+  <div class="wrap center">
+    <h2>Quanto o piscineiro te custa?</h2>
+    <p class="lead">Arraste até o valor que você paga por mês.</p>
+    <div class="calc">
+      <div class="calc-topo"><label for="mensal">Você paga por mês</label><output id="valorMes" for="mensal">R$ 250</output></div>
+      <input type="range" id="mensal" min="100" max="600" step="10" value="250">
+      <div class="calc-escala"><span>R$ 100</span><span>R$ 600</span></div>
+      <div class="economia">
+        <small>Fica no seu bolso no 1º ano</small>
+        <strong id="economia">R$ 2.903</strong>
+        <span>Piscineiro: <b id="anual">R$ 3.000</b> por ano</span>
+        <span>Curso: <b>R$ 97</b>, uma vez só</span>
+      </div>
+      <a class="btn btn-calc" href="#planos">Solucionar</a>
+      <p class="calc-fonte">Um piscineiro cobra, em média, de R$ 150 a R$ 300 por mês (Cronoshare, 2026). Conserto de bomba e vazamento continuam sendo com técnico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. QUEM ENSINA -->
+<section>
+  <div class="wrap">
+    <div class="loja">
+      <img src="assets/produtos-piscinao.jpg" alt="Produtos de piscina, aquecedores Komeco e robô aspirador vendidos pela Piscinão" loading="lazy">
+      <div>
+        <span class="tag">Quem ensina</span>
+        <h2>Uma loja de piscina <span class="hl">de verdade</span></h2>
+        <p style="margin-top:12px">O curso é do <b>Piscinão Soluções</b>, loja de piscinas em Araçatuba-SP. É o que a gente ensina todo dia no balcão, agora para quem mora longe também.</p>
+        <div class="loja-cta">
+          <a class="btn claro" href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">📸 @piscinaosolucoes</a>
+          <a class="btn claro" id="linkWhats" href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">🛒 Sou de Araçatuba e região</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PLANOS -->
+<section class="planos-sec" id="planos">
+  <div class="wrap center">
+    <h2>Escolha seu plano</h2>
+    <p class="lead">Pagamento único, sem mensalidade. O acesso chega no seu e-mail na hora.</p>
+    <div class="planos">
+
+      <div class="plano">
+        <h3>Resgate 24h</h3>
+        <p class="pra">Pra tirar a água do verde e aprender o básico</p>
+        <p class="preco-de">de <s>R$ 67</s> por</p>
+        <div class="preco"><small>R$</small>47</div>
+        <p class="preco-obs">pagamento único · acesso para sempre</p>
+        <ul>
+          <li>Entenda a piscina e saiba o que comprar</li>
+          <li>Controle de pH, alcalinidade e cloro</li>
+          <li>Descubra o problema pela cor da água</li>
+          <li>Água verde: o passo a passo de 24 h</li>
+          <li>Calculadora de doses</li>
+        </ul>
+        <details class="aulas"><summary>Ver os 5 módulos (17 aulas)</summary>
+          <ol>
+            <li>Conheça sua piscina: o caminho da água e cada peça da casa de máquinas</li>
+            <li>Comece aqui: litros, os 3 números, a ordem certa, como medir e segurança</li>
+            <li>O que comprar: o kit básico, os tipos de cloro, algicida, clarificante e decantador, ferramentas e a lista</li>
+            <li>Qual a cor da sua água?</li>
+            <li>Água verde: o resgate de 24 horas</li>
+          </ol>
+        </details>
+        <a class="btn azul" data-checkout="basico" href="#planos">Quero o Resgate</a>
+      </div>
+
+      <div class="plano destaque">
+        <span class="fita">⭐ RECOMENDADO</span>
+        <h3>Sem Piscineiro</h3>
+        <p class="pra">Pra cuidar da piscina sozinho, todo mês</p>
+        <p class="preco-de">de <s>R$ 127</s> por</p>
+        <div class="preco"><small>R$</small>97</div>
+        <p class="preco-obs">pagamento único · acesso para sempre</p>
+        <ul>
+          <li class="top">Tudo do Resgate 24h</li>
+          <li>Água turva, leitosa, marrom, cheiro forte e espuma</li>
+          <li>A casa de máquinas na prática, em 3D</li>
+          <li>Manutenção padrão: a rotina de 15 min</li>
+          <li>Segurança: bicho, criança e produtos</li>
+        </ul>
+        <details class="aulas"><summary>Ver os 13 módulos (42 aulas)</summary>
+          <p class="ant">Os 5 do Resgate 24h, mais:</p>
+          <ol start="6">
+            <li>Água turva: clarear, decantar e aspirar</li>
+            <li>Água leitosa</li>
+            <li>Água marrom ou amarelada (ferro e água de poço)</li>
+            <li>Cheiro forte e olho ardendo</li>
+            <li>Espuma</li>
+            <li>A casa de máquinas na prática: registros, válvula, bomba, retrolavagem, aspirar e o filtro por dentro</li>
+            <li>Manutenção padrão: a rotina de 15 minutos, qual cloro comprar, o cloro que some e quanto custa</li>
+            <li value="15">Segurança: bicho na piscina, criança por perto e produtos</li>
+          </ol>
+        </details>
+        <a class="btn" data-checkout="sem_piscineiro" href="#planos">Quero o Sem Piscineiro</a>
+      </div>
+
+      <div class="plano">
+        <h3>Piscineiro Premium</h3>
+        <p class="pra">Pra saber tudo, até o cuidado do seu tipo de piscina</p>
+        <p class="preco-de">de <s>R$ 247</s> por</p>
+        <div class="preco"><small>R$</small>197</div>
+        <p class="preco-obs">ou em até 12x · acesso para sempre</p>
+        <ul>
+          <li class="top">Tudo do Sem Piscineiro</li>
+          <li>Vinil, fibra, alvenaria, montável, sal e poço</li>
+          <li>Piscina parada: inverno e volta da temporada</li>
+          <li>O curso inteiro: 49 aulas e 15 apostilas em PDF</li>
+        </ul>
+        <details class="aulas"><summary>Ver os 15 módulos (49 aulas)</summary>
+          <p class="ant">Os 13 do Sem Piscineiro, mais:</p>
+          <ol start="13">
+            <li>Sua piscina é diferente? Vinil, fibra, alvenaria, montável, sal e poço</li>
+            <li>Piscina parada: inverno e volta da temporada</li>
+          </ol>
+        </details>
+        <a class="btn azul" data-checkout="premium" href="#planos">Quero o Premium</a>
+      </div>
+
+    </div>
+    <p class="upgrade">Quer trocar de plano depois? Você paga só a diferença.</p>
+  </div>
+</section>
+
+<!-- 9. DÚVIDAS -->
+<section class="faq-sec">
+  <div class="wrap center">
+    <h2>Dúvidas</h2>
+    <div class="faq">
+      <details><summary>Tem vídeo de graça no YouTube. Por que pagar?</summary><p>Porque cada vídeo ensina de um jeito, e é isso que confunde. Aqui é uma ordem só, do começo ao fim, com calculadora e checklist.</p></details>
+      <details><summary>Serve pra minha piscina?</summary><p>Serve para fibra, vinil, alvenaria e montável. O cuidado de cada tipo e as aulas de piscina de sal e de água de poço estão no Piscineiro Premium. Os produtos você acha em qualquer loja de piscina do Brasil.</p></details>
+      <details><summary>Dá pra parar de pagar piscineiro mesmo?</summary><p>Para limpar e tratar a água, sim. Conserto de bomba e vazamento continua sendo serviço de técnico, e o curso ensina a saber quando chamar um.</p></details>
+      <details><summary>Preciso comprar equipamento caro?</summary><p>Não. Fita de teste, peneira, escova e aspirador. O curso mostra o que você pode deixar na prateleira.</p></details>
+      <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, a Kiwify manda o acesso para o seu e-mail. Dá pra assistir no celular.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. GUIA GRÁTIS -->
+<section id="guia-gratis">
+  <div class="wrap">
+    <div class="gratis">
+      <div class="capa-pdf" aria-hidden="true">
+        <div class="g">GRÁTIS</div>
+        <div class="m">PISCINÃO SOLUÇÕES</div>
+        <div class="t">Guia Rápido da Piscina <span>Cristalina</span></div>
+        <div class="b"></div>
+      </div>
+      <div>
+        <h2>Ainda não decidiu? <span class="hl">Comece pelo guia grátis.</span></h2>
+        <p>A cor da água, a ordem certa dos produtos e a casa de máquinas, tudo desenhado.</p>
+        <!-- Para capturar o e-mail, troque o link abaixo pelo produto gratuito da Kiwify (no bloco TROQUE AQUI). -->
+        <a class="btn sol" id="linkGuia" href="guia-gratis-piscina.pdf" download>📘 Baixar o guia grátis</a>
+        <small>PDF de 12 páginas, todo ilustrado.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © Piscinão Soluções · Araçatuba-SP · Dúvidas: Direct do <a href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">@piscinaosolucoes</a><br>
+    As doses do curso são referência. Siga sempre o rótulo dos produtos.
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <div><b>Sem Piscineiro · <s>R$ 127</s> <span class="por">R$ 97</span></b><small>Acesso na hora</small></div>
+  <a class="btn" href="#planos">Ver planos</a>
+</div>
+
+<script>
+  /* ========= TROQUE AQUI ========= */
+  const CONFIG = {
+    checkout: {
+      basico:         'https://pay.kiwify.com.br/ZhjcmHv',  // Resgate 24h (R$ 47)
+      sem_piscineiro: 'https://pay.kiwify.com.br/OC1G26u',  // Piscina Sem Piscineiro (R$ 97)
+      premium:        'https://pay.kiwify.com.br/iKTBiP6'   // Piscineiro Premium (R$ 197)
+    },
+    guiaGratis: '',        // link do produto gratuito na Kiwify (vazio = baixa o PDF direto)
+    whatsappLoja: '',      // ex.: 'https://wa.me/5518999999999'
+
+    // Fotos reais de antes e depois (de clientes da loja). Enquanto estiver vazio, aparecem as imagens 3D.
+    // Coloque as fotos na pasta assets e preencha assim:
+    // { titulo: 'Piscina de cliente em Araçatuba', antes: 'assets/antes-1.jpg', depois: 'assets/depois-1.jpg' },
+    fotosAntesDepois: [
+    ]
+  };
+  /* =============================== */
+
+  document.querySelectorAll('[data-checkout]').forEach(a => {
+    const url = CONFIG.checkout[a.dataset.checkout];
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  if (CONFIG.guiaGratis) { const g = document.getElementById('linkGuia'); g.href = CONFIG.guiaGratis; g.removeAttribute('download'); g.target = '_blank'; }
+  if (CONFIG.whatsappLoja) document.getElementById('linkWhats').href = CONFIG.whatsappLoja;
+
+  // calculadora
+  const fmt = v => 'R$ ' + v.toLocaleString('pt-BR');
+  const r = document.getElementById('mensal');
+  const atualiza = () => {
+    const ano = +r.value * 12;
+    document.getElementById('valorMes').textContent = fmt(+r.value);
+    document.getElementById('anual').textContent = fmt(ano);
+    document.getElementById('economia').textContent = fmt(ano - 97);
+  };
+  r.addEventListener('input', atualiza); atualiza();
+
+  // legendas que trocam no celular do topo
+  const legendas = [
+    ['FIBRA OU <b>ALVENARIA?</b>', '👁 204 mil'],
+    ['AREIA <b>VOLTANDO</b> PRA PISCINA?', '👁 120 mil'],
+    ['RATO <b>BOIANDO</b> E…', '🐀 vídeo novo'],
+    ['ÁGUA VERDE: <b>8 PASSOS</b>', '👁 17 mil']
+  ];
+  let i = 0; const leg = document.getElementById('legenda'), selo = document.getElementById('seloViews');
+  setInterval(() => {
+    i = (i + 1) % legendas.length; leg.style.opacity = 0;
+    setTimeout(() => { leg.innerHTML = legendas[i][0]; selo.textContent = legendas[i][1]; leg.style.opacity = 1; }, 300);
+  }, 2600);
+
+  // barra fixa no celular: aparece depois do topo e some quando os planos estão na tela
+  const barra = document.getElementById('barra');
+  const hero = document.getElementById('topo'), planos = document.getElementById('planos');
+  const onScroll = () => {
+    const h = hero.getBoundingClientRect(), p = planos.getBoundingClientRect();
+    const vendoPlanos = p.top < innerHeight && p.bottom > 0;
+    barra.classList.toggle('on', h.bottom < 0 && !vendoPlanos);
+  };
+  addEventListener('scroll', onScroll, { passive:true }); addEventListener('resize', onScroll); onScroll();
+
+  // botões que levam aos planos: param com o cartão inteiro na tela, do nome do plano até o botão de comprar
+  // (no celular, o cartão do recomendado; no computador, os 3 cartões lado a lado)
+  const alvoPlanos = () => {
+    const hd = document.querySelector('header');
+    const fixo = getComputedStyle(hd).position === 'sticky' ? hd.getBoundingClientRect().height : 0;
+    const y = el => el.getBoundingClientRect().top + scrollY;
+    const cartoes = [...document.querySelectorAll('.plano')];
+    const topos = cartoes.map(y), primeiro = Math.min(...topos);
+    const linha = cartoes.filter((c, i) => topos[i] < primeiro + 60);
+    const topo = primeiro - 22;  // inclui a fita "Recomendado"
+    const fundo = Math.max(...linha.map(c => c.querySelector('a.btn').getBoundingClientRect().bottom + scrollY)) + 12;
+    const titulo = y(document.querySelector('#planos h2')) - 14;
+    const livre = innerHeight - fixo;
+    if (fundo - titulo <= livre) return titulo - fixo;  // cabe até o título "Escolha seu plano"
+    if (fundo - topo <= livre) return topo - fixo;      // cabe o cartão inteiro
+    return fundo - innerHeight;                         // tela baixa: o botão de comprar fica na tela
+  };
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href="#planos"]:not([data-checkout])').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: alvoPlanos(), behavior: calma ? 'auto' : 'smooth' });
+    // se alguma imagem carregar no caminho e empurrar a página, acerta no fim
+    setTimeout(() => { const t = alvoPlanos(); if (Math.abs(t - scrollY) > 4) scrollTo({ top: t, behavior: calma ? 'auto' : 'smooth' }); }, 900);
+  }));
+
+  // ===== piscina 2D =====
+  const ESTADOS = {
+    cristalina:{ a:'#5fd0f5', b:'#1590d6', nc:'#ffffff', fundo:1,   luz:1,   nevoa:0,   algas:0, espuma:0, cheiro:0 },
+    verde:     { a:'#7fb85a', b:'#2f7a3c', nc:'#2f5d23', fundo:0,   luz:.15, nevoa:.2,  algas:1, espuma:0, cheiro:0 },
+    turva:     { a:'#9dbfca', b:'#6a95a3', nc:'#d7e2e6', fundo:.2,  luz:.1,  nevoa:.35, algas:0, espuma:0, cheiro:0 },
+    leitosa:   { a:'#e4eef1', b:'#bfd3da', nc:'#ffffff', fundo:.08, luz:0,   nevoa:.45, algas:0, espuma:0, cheiro:0 },
+    marrom:    { a:'#c7a064', b:'#8c6633', nc:'#6b4b1f', fundo:.08, luz:.1,  nevoa:.15, algas:0, espuma:0, cheiro:0 },
+    cheiro:    { a:'#5fd0f5', b:'#1590d6', nc:'#ffffff', fundo:1,   luz:.9,  nevoa:0,   algas:0, espuma:0, cheiro:1 },
+    espuma:    { a:'#64cff3', b:'#1d95d8', nc:'#ffffff', fundo:.8,  luz:.5,  nevoa:0,   algas:0, espuma:1, cheiro:0 }
+  };
+  const varsDe = e => { const d = ESTADOS[e];
+    return `--a:${d.a};--b:${d.b};--nc:${d.nc};--fundo:${d.fundo};--luz:${d.luz};--nevoa:${d.nevoa};--algas:${d.algas};--espuma:${d.espuma};--cheiro:${d.cheiro}`; };
+  const bolha = (x, y) => `<circle cx="${x}" cy="${y}" r="7"/><circle cx="${x+9}" cy="${y+3}" r="5"/><circle cx="${x-8}" cy="${y+4}" r="5"/><circle cx="${x+3}" cy="${y-7}" r="4.5"/><circle cx="${x+16}" cy="${y-2}" r="3"/><circle cx="${x-14}" cy="${y-3}" r="3"/>`;
+  const vapor = x => { const d = `M${x},130 c-9,-9 9,-18 0,-27 c-9,-9 9,-18 0,-27`;
+    return `<g class="vapor"><path d="${d}" stroke="#063d6b" stroke-width="7" opacity=".25"/><path d="${d}" stroke="#fff27a" stroke-width="4"/></g>`; };
+  let nPisc = 0;
+  function piscina(tipo, estado){
+    const id = 'p' + (++nPisc), mont = tipo === 'montavel';
+    const F = {
+      alvenaria:{ borda:'<rect x="28" y="26" width="344" height="198" rx="16"/>', agua:'<rect x="44" y="42" width="312" height="166" rx="6"/>', boia:[118,150] },
+      fibra:    { borda:'<rect x="28" y="26" width="344" height="198" rx="56"/>', agua:'<rect x="44" y="42" width="312" height="166" rx="42"/>', boia:[276,150] },
+      montavel: { borda:'<circle cx="200" cy="125" r="110"/>', agua:'<circle cx="200" cy="125" r="94"/>', boia:[168,152] }
+    }[tipo];
+    const fundo = {
+      alvenaria:'<rect width="400" height="250" fill="url(#pPiso)"/><rect x="70" y="121" width="260" height="8" rx="4" fill="#063d6b" opacity=".3"/><circle cx="200" cy="125" r="7" fill="#063d6b" opacity=".45"/><path d="M321,50 H338 M321,62 H338" stroke="#c9d4dd" stroke-width="3"/>',
+      fibra:'<path d="M44,42 H124 C108,85 108,165 124,208 H44 Z" fill="#fff" opacity=".3"/><path d="M98,56 C88,100 88,150 98,194" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><circle cx="240" cy="125" r="7" fill="#063d6b" opacity=".45"/>',
+      montavel:'<circle cx="200" cy="125" r="60" fill="none" stroke="#fff" stroke-width="2" opacity=".25"/>'
+    }[tipo];
+    const escada = {
+      alvenaria:'<g fill="#c9d4dd" stroke="#063d6b" stroke-width="1.5"><rect x="314" y="18" width="7" height="42" rx="3.5"/><rect x="338" y="18" width="7" height="42" rx="3.5"/></g>',
+      fibra:'',
+      montavel:'<g fill="none" stroke="#7d8fa0" stroke-width="3"><rect x="292" y="104" width="26" height="42" rx="4"/><path d="M292,118 H318 M292,132 H318"/></g>'
+    }[tipo];
+    const [bx, by] = F.boia;
+    return `<svg class="pisc" viewBox="0 0 400 250" style="${varsDe(estado)}" aria-hidden="true">
+      <defs>
+        <linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a-top"/><stop offset="1" class="a-bot"/></linearGradient>
+        <clipPath id="c${id}">${F.agua}</clipPath>
+      </defs>
+      <rect width="400" height="250" fill="${mont ? 'url(#pGrama)' : 'url(#pDeck)'}"/>
+      ${mont ? '<ellipse cx="208" cy="134" rx="112" ry="110" fill="#063d6b" opacity=".15"/>' : ''}
+      <g fill="${mont ? '#e4edf3' : '#fbf6ea'}" stroke="#063d6b" stroke-width="3">${F.borda}</g>
+      ${mont ? '<circle cx="200" cy="125" r="102" fill="none" stroke="#b7c7d3" stroke-width="12" stroke-dasharray="3 17"/>' : ''}
+      <g clip-path="url(#c${id})">
+        <rect width="400" height="250" fill="url(#g${id})"/>
+        <g class="fundo">${fundo}</g>
+        <rect class="nevoa" width="400" height="250"/>
+        <g class="algas" fill="#2b5a26">
+          <ellipse cx="62" cy="58" rx="28" ry="14" opacity=".55"/><ellipse cx="338" cy="192" rx="32" ry="16" opacity=".5"/>
+          <ellipse cx="160" cy="204" rx="26" ry="10" opacity=".45"/><ellipse cx="300" cy="52" rx="22" ry="9" opacity=".45"/>
+          <ellipse cx="132" cy="64" rx="20" ry="12" opacity=".45"/><ellipse cx="272" cy="188" rx="22" ry="12" opacity=".45"/>
+          <ellipse cx="112" cy="150" rx="12" ry="18" opacity=".4"/><circle cx="230" cy="96" r="6" opacity=".4"/>
+          <circle cx="120" cy="112" r="4" opacity=".4"/><circle cx="262" cy="150" r="5" opacity=".4"/><circle cx="190" cy="170" r="4" opacity=".35"/>
+        </g>
+        <g class="luz">
+          <g class="ondas" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".6">
+            <path d="M70,82 q15,-8 30,0 t30,0"/><path d="M212,70 q15,-8 30,0 t30,0"/><path d="M118,150 q15,-8 30,0 t30,0"/>
+            <path d="M252,168 q15,-8 30,0 t30,0"/><path d="M168,112 q12,-6 24,0 t24,0"/><path d="M290,118 q12,-6 24,0 t24,0"/>
+          </g>
+          <ellipse cx="110" cy="62" rx="34" ry="8" fill="#fff" opacity=".3"/>
+        </g>
+        <g class="espuma" fill="#fff">${bolha(78,62)}${bolha(318,186)}${bolha(205,198)}${bolha(140,96)}${bolha(276,74)}</g>
+        <rect width="400" height="250" fill="url(#gSombra)"/>
+      </g>
+      <g fill="none" stroke="#063d6b" stroke-opacity=".35" stroke-width="3">${F.agua}</g>
+      ${tipo === 'alvenaria' ? `<g fill="none" stroke="#2c8ccf" stroke-width="6" opacity=".85">${F.agua}</g><g fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="1.5 10" opacity=".9">${F.agua}</g>` : ''}
+      ${escada}
+      <g transform="translate(${bx},${by})"><g class="boia2">
+        <ellipse cx="3" cy="6" rx="21" ry="19" fill="#063d6b" opacity=".2"/>
+        <circle r="15" fill="none" stroke="#fff" stroke-width="9"/>
+        <circle r="15" fill="none" stroke="#ff5a4e" stroke-width="9" stroke-dasharray="23.56 23.56"/>
+        <circle r="19.5" fill="none" stroke="#063d6b" stroke-width="1.5"/><circle r="10.5" fill="none" stroke="#063d6b" stroke-width="1.5"/>
+      </g></g>
+      <g class="cheiro" fill="none" stroke-linecap="round">${vapor(176)}${vapor(200)}${vapor(224)}</g>
+    </svg>`;
+  }
+
+  // ===== antes e depois (imagens 3D geradas; fotos reais entram pelo CONFIG) =====
+  const EXEMPLOS = [
+    { aba:'Alvenaria', antes:'assets/3d-alvenaria-verde.jpg',  depois:'assets/3d-alvenaria-cristalina.jpg', legenda:'Piscina de alvenaria: de verde para cristalina' },
+    { aba:'Fibra',     antes:'assets/3d-fibra-turva.jpg',      depois:'assets/3d-fibra-cristalina.jpg',     legenda:'Piscina de fibra: de turva para cristalina' },
+    { aba:'Montável',  antes:'assets/3d-montavel-leitosa.jpg', depois:'assets/3d-montavel-cristalina.jpg',  legenda:'Piscina montável: de leitosa para cristalina' }
+  ];
+  const ad = document.getElementById('ad'), abas = document.getElementById('adAbas'), pux = document.getElementById('adPuxador');
+  const fotos = CONFIG.fotosAntesDepois || [];
+  const exemplos = fotos.length ? fotos.map(f => ({ aba:f.titulo, antes:f.antes, depois:f.depois, legenda:f.titulo })) : EXEMPLOS;
+  if (fotos.length) document.getElementById('adObs').remove();
+  const mostraAD = k => {
+    const ex = exemplos[k];
+    [...abas.children].forEach((b, j) => b.classList.toggle('ativo', j === k));
+    document.getElementById('adAntes').innerHTML = `<img src="${ex.antes}" alt="Antes: ${ex.legenda}" width="1200" height="750">`;
+    document.getElementById('adDepois').innerHTML = `<img src="${ex.depois}" alt="Depois: ${ex.legenda}" width="1200" height="750">`;
+    document.getElementById('adLegenda').textContent = ex.legenda;
+  };
+  exemplos.forEach((ex, k) => {
+    const b = document.createElement('button');
+    b.className = 'ad-aba'; b.textContent = ex.aba; b.addEventListener('click', () => mostraAD(k));
+    abas.appendChild(b);
+  });
+  if (exemplos.length < 2) abas.hidden = true;
+  mostraAD(0);
+  // já deixa as outras imagens prontas para a troca de aba ser na hora
+  addEventListener('load', () => exemplos.slice(1).forEach(ex => { new Image().src = ex.antes; new Image().src = ex.depois; }));
+
+  let pos = 50, arrastando = false;
+  const setPos = p => { pos = Math.max(0, Math.min(100, p)); ad.style.setProperty('--pos', pos + '%'); pux.setAttribute('aria-valuenow', Math.round(pos)); };
+  const posDoToque = e => { const r = ad.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  ad.addEventListener('pointerdown', e => { arrastando = true; ad.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') setPos(posDoToque(e)); });
+  ad.addEventListener('pointermove', e => { if (arrastando) setPos(posDoToque(e)); });
+  ['pointerup', 'pointercancel'].forEach(t => ad.addEventListener(t, () => { arrastando = false; }));
+  pux.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { setPos(pos - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPos(pos + 5); e.preventDefault(); }
+  });
+  // mostra que dá pra arrastar: a barra balança uma vez quando aparece na tela
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const dica = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      dica.disconnect();
+      const t0 = performance.now();
+      const anima = t => {
+        const k = (t - t0) / 1600;
+        if (arrastando) return;
+        if (k >= 1) { setPos(50); return; }
+        setPos(50 + Math.sin(k * Math.PI * 2) * 22); requestAnimationFrame(anima);
+      };
+      requestAnimationFrame(anima);
+    }, { threshold:.6 });
+    dica.observe(ad);
+  }
+
+  // ===== pronto-socorro pela cor da água =====
+  const SOS = [
+    { e:'verde',   t:'Água verde', causa:'São algas. O cloro parou de agir, quase sempre porque o pH está alto.', faca:'acerte a alcalinidade, depois o pH, e só então coloque o cloro forte (supercloração). Escove as paredes e deixe o filtro ligado.', aula:'Passo a passo completo no Resgate 24h' },
+    { e:'turva',   t:'Água turva', causa:'Sujeira fina que o filtro não segura, ou pH alto.', faca:'acerte o pH e limpe o filtro (retrolavagem). Não clareou? Decante e aspire drenando.', aula:'Módulo de água turva no Sem Piscineiro' },
+    { e:'leitosa', t:'Água leitosa', causa:'Quase sempre pH alto. Acontece muito depois de colocar barrilha demais.', faca:'baixe o pH aos poucos e deixe o filtro ligado. Não jogue mais produto "pra ver se resolve".', aula:'Módulo de água leitosa no Sem Piscineiro' },
+    { e:'marrom',  t:'Água marrom', causa:'Ferro ou outro metal na água, comum em água de poço. O cloro faz ele aparecer.', faca:'pare de colocar cloro. Use removedor de metais e decante.', aula:'Módulo de água marrom no Sem Piscineiro' },
+    { e:'cheiro',  t:'Cheiro forte de cloro', causa:'Parece cloro demais, mas é o contrário: o cheiro vem do cloro já gasto.', faca:'faça a supercloração sem ninguém na água e deixe o filtro ligado.', aula:'Módulo de cheiro forte no Sem Piscineiro' },
+    { e:'espuma',  t:'Água com espuma', causa:'Algicida demais, ou creme e protetor solar na água.', faca:'pare o algicida por uns dias e deixe o filtro ligado.', aula:'Módulo de espuma no Sem Piscineiro' }
+  ];
+  const sosPisc = document.getElementById('sosPisc');
+  sosPisc.innerHTML = piscina('fibra', 'verde');
+  const sosSvg = sosPisc.firstElementChild;
+  document.querySelectorAll('.sos-btn').forEach(btn => btn.addEventListener('click', () => {
+    const d = SOS[+btn.dataset.i];
+    document.querySelectorAll('.sos-btn').forEach(b => b.classList.toggle('ativo', b === btn));
+    sosSvg.setAttribute('style', varsDe(d.e));
+    document.getElementById('sosT').textContent = d.t;
+    document.getElementById('sosCausa').textContent = d.causa;
+    document.getElementById('sosFaca').textContent = d.faca;
+    document.getElementById('sosAula').textContent = d.aula;
+  }));
+</script>
+</body>
+</html>
