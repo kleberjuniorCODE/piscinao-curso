@@ -201,8 +201,6 @@
   .gratis h2{ font-size:clamp(26px,6vw,38px); }
   .gratis p{ color:#5b4a12; margin:10px 0 18px; }
   .gratis small{ display:block; margin-top:10px; font-size:14px; color:#6b5a1e; }
-  .presente{ padding:18px 0 4px; }
-  .presente .gratis{ box-shadow:var(--sombra); }
 
   footer{ background:var(--azul-noite); color:#9fc3df; font-size:14px; padding:26px 0 calc(96px + env(safe-area-inset-bottom)); text-align:center; }
   footer a{ color:#fff; }
@@ -320,26 +318,6 @@
   </div>
 </header>
 
-<!-- 0. QUEM VEIO DO DIRECT (só aparece quando o endereço tem ?cristalina, que é para onde a página /cristalina leva) -->
-<section class="presente" id="presente" hidden>
-  <div class="wrap">
-    <div class="gratis">
-      <div class="capa-pdf" aria-hidden="true">
-        <div class="g">GRÁTIS</div>
-        <div class="m">PISCINÃO SOLUÇÕES</div>
-        <div class="t">Guia Rápido da Piscina <span>Cristalina</span></div>
-        <div class="b"></div>
-      </div>
-      <div>
-        <h2>Aqui está o seu <span class="hl">Método Piscina Cristalina</span></h2>
-        <p>A cor da água, a ordem certa dos produtos e a casa de máquinas, tudo desenhado.</p>
-        <a class="btn sol" id="linkPresente" href="guia-gratis-piscina.pdf" download>📘 Baixar o guia grátis</a>
-        <small>E logo abaixo, o treinamento completo 👇</small>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 1. TOPO -->
 <section class="hero" id="topo">
   <div class="wrap hero-grid">
@@ -349,7 +327,7 @@
       <p class="lead"><b>Não é falta de produto. É a ordem errada.</b> Aprenda a ordem certa com aulas em 3D e cuide da sua piscina em 15 minutos por semana.</p>
       <div class="acoes">
         <a class="btn" href="#planos">Quero aprender</a>
-        <a class="link-gratis" href="#guia-gratis">ou baixe o guia grátis</a>
+        <a class="link-gratis" id="atalhoGuia" href="#guia-gratis">ou baixe o guia grátis</a>
       </div>
       <ul class="confianca">
         <li>⚡ Acesso na hora</li>
@@ -607,7 +585,7 @@
         <div class="b"></div>
       </div>
       <div>
-        <h2>Ainda não decidiu? <span class="hl">Comece pelo guia grátis.</span></h2>
+        <h2 id="tituloGuia">Ainda não decidiu? <span class="hl">Comece pelo guia grátis.</span></h2>
         <p>A cor da água, a ordem certa dos produtos e a casa de máquinas, tudo desenhado.</p>
         <!-- Para capturar o e-mail, troque o link abaixo pelo produto gratuito da Kiwify (no bloco TROQUE AQUI). -->
         <a class="btn sol" id="linkGuia" href="guia-gratis-piscina.pdf" download>📘 Baixar o guia grátis</a>
@@ -652,8 +630,12 @@
     const url = CONFIG.checkout[a.dataset.checkout];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
   });
-  if (CONFIG.guiaGratis) ['linkGuia','linkPresente'].forEach(id => { const g = document.getElementById(id); g.href = CONFIG.guiaGratis; g.removeAttribute('download'); g.target = '_blank'; });
-  if (new URLSearchParams(location.search).has('cristalina')) document.getElementById('presente').hidden = false;
+  if (CONFIG.guiaGratis) { const g = document.getElementById('linkGuia'); g.href = CONFIG.guiaGratis; g.removeAttribute('download'); g.target = '_blank'; }
+  // Quem veio do direct (?cristalina) passa pela página toda: some o atalho do topo e o guia espera no final, com o nome do Método.
+  if (new URLSearchParams(location.search).has('cristalina')) {
+    document.getElementById('atalhoGuia').remove();
+    document.getElementById('tituloGuia').innerHTML = 'Aqui está o seu <span class="hl">Método Piscina Cristalina</span>';
+  }
   if (CONFIG.whatsappLoja) document.getElementById('linkWhats').href = CONFIG.whatsappLoja;
 
   // calculadora
