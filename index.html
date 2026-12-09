@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a8ed6">
 <title>Piscina Sem Piscineiro · Piscinão</title>
-<meta name="description" content="Aprenda a ordem certa para cuidar da sua piscina sozinho, em 15 minutos por semana. Curso com aulas 3D do Piscinão Soluções.">
+<meta name="description" content="Aprenda a ordem certa para cuidar da sua piscina sozinho, em 15 minutos por semana. Treinamento com aulas 3D do Piscinão Soluções.">
 <meta property="og:title" content="Piscina Sem Piscineiro · Piscinão">
 <meta property="og:description" content="Piscina cristalina sem pagar piscineiro. Não é falta de produto, é a ordem errada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,6 +298,58 @@
     .barra{ display:none; }
     footer{ padding-bottom:28px; }
   }
+
+  /* ===== rascunho 08/12: antes e depois no topo + caixa do treinamento ===== */
+  .hero{ padding:22px 0 64px; }
+  .hero-grid{ gap:16px; }
+  .aviso-guia{ display:inline-block; background:rgba(6,61,107,.45); color:#fff; font-weight:800; font-size:14px; padding:6px 14px; border-radius:99px; margin:0 0 10px; }
+  .aviso-guia[hidden]{ display:none; }
+  .hero .tag{ margin-bottom:8px; }
+  .hero-ad{ width:100%; max-width:560px; margin:0 auto; }
+  .hero-ad .ad{ box-shadow:0 18px 40px rgba(3,30,60,.4); border:3px solid #fff; }
+  .hero-ad .ad-abas{ margin:12px 0 6px; }
+  .hero-ad .ad-aba{ min-height:36px; font-size:14px; padding:4px 14px; }
+  .hero-ad .ad-legenda{ display:none; }
+  .hero-ad .ad-obs{ color:#d8efff; font-size:12.5px; margin:0; }
+  .hero .lead{ margin:6px auto 18px; }
+  .produto-sec{ padding-top:36px; }
+  .produto{ display:grid; gap:10px; align-items:center; text-align:center; }
+  /* vitrine: aulas passando num player desenhado em 2D, com 2 produtos em 2D do lado */
+  .vitrine{ position:relative; width:100%; max-width:360px; margin:0 auto 14px; padding:10px 0 0; }
+  .palco{ position:relative; padding:0 15% 6px; }
+  .player{ position:relative; z-index:2; background:#fff; border:4px solid var(--azul-esc); border-radius:22px; padding:8px 8px 10px; box-shadow:0 7px 0 var(--azul-esc); }
+  .tela-aula{ position:relative; border-radius:14px; overflow:hidden; aspect-ratio:494/600; background:#1593d6 url(assets/aulas-topo-em-pe.jpg) center/cover; }
+  .tela-aula video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .barra-aula{ display:flex; align-items:center; gap:8px; padding:10px 2px 8px; font-weight:800; font-size:13.5px; line-height:1.2; color:var(--azul-esc); text-align:left; }
+  .barra-aula i{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--laranja); position:relative; }
+  .barra-aula i::after{ content:""; position:absolute; left:9px; top:7px; border:5px solid transparent; border-left:7px solid #fff; border-right:0; }
+  .progresso{ height:6px; border-radius:99px; background:var(--linha); overflow:hidden; margin:0 2px; }
+  .progresso b{ display:block; height:100%; width:0; background:var(--laranja); border-radius:99px; }
+  .item2d{ position:absolute; z-index:3; width:22%; height:auto; bottom:0; pointer-events:none; }
+  .i-balde{ left:-3%; transform:rotate(-6deg); }
+  .i-kit{ right:-3%; transform:rotate(5deg); }
+  .produto h2{ margin-top:2px; }
+  .produto .passos{ margin-top:20px; }
+  .produto .btn{ margin-top:22px; }
+  .preco-mini{ color:var(--cinza); font-weight:700; font-size:15px; margin:10px 0 0; }
+  .qual-plano{ max-width:560px; margin:20px auto 0; display:grid; gap:8px; text-align:left; }
+  .qual-plano p{ margin:0; background:#fff; border:2px solid var(--linha); border-radius:14px; padding:10px 14px; font-size:15.5px; line-height:1.35; }
+  .qual-plano b{ color:var(--azul-esc); display:block; }
+  @media (min-width:900px){
+    .hero{ padding:44px 0 96px; }
+    .hero-grid{ grid-template-columns:1fr 1fr; grid-template-areas:"titulo ad" "texto ad"; gap:0 44px; }
+    .hero-titulo{ grid-area:titulo; align-self:end; }
+    .hero-ad{ grid-area:ad; }
+    .hero-texto{ grid-area:texto; align-self:start; }
+    .hero .lead{ margin:16px 0 22px; }
+    .hero-ad .ad-obs{ text-align:center; }
+    .produto{ grid-template-columns:.8fr 1.2fr; gap:44px; text-align:left; }
+    .vitrine{ max-width:400px; margin-bottom:0; }
+    .produto .passos{ grid-template-columns:1fr; gap:12px; }
+    .produto .passos li{ grid-template-columns:44px 1fr; background:none; padding:0; gap:0 14px; }
+    .produto .passos li::before{ grid-row:span 2; }
+    .qual-plano{ grid-template-columns:repeat(3,1fr); max-width:none; }
+  }
   @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
@@ -318,12 +370,26 @@
   </div>
 </header>
 
-<!-- 1. TOPO -->
+<!-- 1. TOPO: o resultado (antes e depois) logo de cara -->
 <section class="hero" id="topo">
   <div class="wrap hero-grid">
-    <div>
-      <span class="tag">Curso online</span>
+    <div class="hero-titulo">
+      <p class="aviso-guia" id="avisoGuia" hidden>🎁 Seu guia grátis está no final da página</p>
+      <span class="tag">Treinamento em vídeo</span>
       <h1>Piscina cristalina <span>sem pagar piscineiro.</span></h1>
+    </div>
+    <div class="hero-ad">
+      <div class="ad" id="ad">
+        <div class="ad-img" id="adAntes"></div>
+        <div class="ad-img ad-depois" id="adDepois"></div>
+        <span class="ad-rot esq">ANTES</span><span class="ad-rot dir">DEPOIS</span>
+        <div class="ad-linha"><span class="ad-puxador" id="adPuxador" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#063d6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+      <div class="ad-abas" id="adAbas"></div>
+      <p class="ad-legenda" id="adLegenda"></p>
+      <p class="ad-obs" id="adObs">Arraste a barra. Imagens 3D ilustrativas; o passo a passo está no treinamento.</p>
+    </div>
+    <div class="hero-texto">
       <p class="lead"><b>Não é falta de produto. É a ordem errada.</b> Aprenda a ordem certa com aulas em 3D e cuide da sua piscina em 15 minutos por semana.</p>
       <div class="acoes">
         <a class="btn" href="#planos">Quero aprender</a>
@@ -332,19 +398,8 @@
       <ul class="confianca">
         <li>⚡ Acesso na hora</li>
         <li>📱 Assiste no celular</li>
+        <li>💰 A partir de R$ 47</li>
       </ul>
-    </div>
-    <div class="celular" aria-hidden="true">
-      <div class="tela">
-        <!-- Para usar o vídeo de verdade, coloque o arquivo "video-funil.mp4" nesta pasta. Se ele não existir, aparece a piscina animada. -->
-        <video autoplay muted loop playsinline preload="metadata">
-          <source src="video-funil.mp4" type="video/mp4" onerror="this.parentNode.remove()">
-        </video>
-        <div class="caustica"></div>
-        <div class="boia"></div>
-        <div class="selo-views" id="seloViews">👁 204 mil</div>
-        <div class="legenda" id="legenda">FIBRA OU <b>ALVENARIA?</b></div>
-      </div>
     </div>
   </div>
   <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#fff"/></svg>
@@ -353,11 +408,59 @@
 <!-- 2. PROVA -->
 <div class="prova">
   <div class="wrap">
-    <p>Nossos vídeos 3D já passaram de <b>500 mil visualizações</b> no <a href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">@piscinaosolucoes</a>. O curso explica do mesmo jeito.</p>
+    <p>Nossos vídeos 3D já passaram de <b>500 mil visualizações</b> no <a href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">@piscinaosolucoes</a>. O treinamento explica do mesmo jeito.</p>
   </div>
 </div>
 
-<!-- 3. DOR -->
+<!-- 3. O QUE VOCÊ RECEBE -->
+<section class="produto-sec">
+  <div class="wrap">
+    <div class="produto">
+      <!-- vitrine: trechos das aulas 1.1, 5.2, 2.4, 11.2 e 11.5, sem som, num player desenhado em 2D, com 2 produtos em 2D do lado -->
+      <div class="vitrine" aria-hidden="true">
+        <div class="palco">
+          <div class="player">
+            <div class="tela-aula">
+              <video id="aulasVitrine" autoplay muted loop playsinline preload="metadata" poster="assets/aulas-topo-em-pe.jpg" src="assets/aulas-topo-em-pe.mp4"></video>
+            </div>
+            <div class="barra-aula"><i></i><span id="aulaNome">Aula 1.1 · O caminho da água</span></div>
+            <div class="progresso"><b id="aulaProg"></b></div>
+          </div>
+          <svg class="item2d i-balde" viewBox="0 0 120 140">
+            <path d="M24 42C24 8 96 8 96 42" fill="none" stroke="#063d6b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M17 52H103L95 128Q94 134 88 134H32Q26 134 25 128Z" fill="#fff" stroke="#063d6b" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="11" y="36" width="98" height="18" rx="6" fill="#0a76c9" stroke="#063d6b" stroke-width="4"/>
+            <rect x="29" y="72" width="62" height="38" rx="7" fill="#ffc83d" stroke="#063d6b" stroke-width="3"/>
+            <text x="60" y="97" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="18" fill="#063d6b">CLORO</text>
+          </svg>
+          <svg class="item2d i-kit" viewBox="0 0 120 140">
+            <rect x="27" y="26" width="24" height="74" rx="8" fill="#e3f6fd" stroke="#063d6b" stroke-width="4"/>
+            <rect x="31" y="60" width="16" height="36" rx="4" fill="#ff5a4e"/>
+            <rect x="24" y="16" width="30" height="14" rx="4" fill="#ff5a4e" stroke="#063d6b" stroke-width="4"/>
+            <rect x="69" y="26" width="24" height="74" rx="8" fill="#e3f6fd" stroke="#063d6b" stroke-width="4"/>
+            <rect x="73" y="60" width="16" height="36" rx="4" fill="#ffc83d"/>
+            <rect x="66" y="16" width="30" height="14" rx="4" fill="#ffc83d" stroke="#063d6b" stroke-width="4"/>
+            <rect x="8" y="76" width="104" height="58" rx="10" fill="#0a76c9" stroke="#063d6b" stroke-width="4"/>
+            <text x="60" y="112" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="16" fill="#fff">pH · CLORO</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <span class="tag">O que você recebe</span>
+        <h2>Um treinamento em vídeo, <span class="hl">do jeito que a gente ensina no balcão</span></h2>
+        <ol class="passos">
+      <li><b>Assista às aulas em 3D</b><span>Você vê a água passando pela bomba e pelo filtro e entende o porquê de cada coisa.</span></li>
+      <li><b>Siga a ordem certa</b><span>A calculadora diz quanto de cada produto usar nos litros da sua piscina.</span></li>
+      <li><b>Mantenha em 15 minutos</b><span>Um checklist por semana para colar na casa de máquinas.</span></li>
+    </ol>
+        <a class="btn" href="#planos">Ver os planos</a>
+        <p class="preco-mini">A partir de R$ 47, pagamento único. Assiste no celular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DOR -->
 <section>
   <div class="wrap center">
     <h2>Parece com você?</h2>
@@ -366,37 +469,7 @@
       <li><span>⚖️</span>Corrige o pH e a alcalinidade sobe. Ou o contrário.</li>
       <li><span>💸</span>Paga piscineiro todo mês e não sabe o que ele faz.</li>
     </ul>
-    <p class="virada">A culpa não é sua: cada vídeo ensina de um jeito. <b>No curso, você aprende uma ordem só, do começo ao fim.</b></p>
-  </div>
-</section>
-
-<!-- 4. ANTES E DEPOIS -->
-<section id="antes-depois" style="padding-top:0">
-  <div class="wrap center">
-    <span class="tag">Antes e depois</span>
-    <h2>Da água verde à <span class="hl">cristalina</span></h2>
-    <p class="lead">Arraste a barra e veja a diferença que a ordem certa faz.</p>
-    <div class="ad-abas" id="adAbas"></div>
-    <div class="ad" id="ad">
-      <div class="ad-img" id="adAntes"></div>
-      <div class="ad-img ad-depois" id="adDepois"></div>
-      <span class="ad-rot esq">ANTES</span><span class="ad-rot dir">DEPOIS</span>
-      <div class="ad-linha"><span class="ad-puxador" id="adPuxador" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#063d6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    </div>
-    <p class="ad-legenda" id="adLegenda"></p>
-    <p class="ad-obs" id="adObs">Imagens 3D ilustrativas. O passo a passo para chegar nisso está no curso.</p>
-  </div>
-</section>
-
-<!-- 5. COMO FUNCIONA -->
-<section style="padding-top:0">
-  <div class="wrap center">
-    <h2>Como funciona</h2>
-    <ol class="passos">
-      <li><b>Assista às aulas em 3D</b><span>Você vê a água passando pela bomba e pelo filtro e entende o porquê de cada coisa.</span></li>
-      <li><b>Siga a ordem certa</b><span>A calculadora diz quanto de cada produto usar nos litros da sua piscina.</span></li>
-      <li><b>Mantenha em 15 minutos</b><span>Um checklist por semana para colar na casa de máquinas.</span></li>
-    </ol>
+    <p class="virada">A culpa não é sua: cada vídeo ensina de um jeito. <b>No treinamento, você aprende uma ordem só, do começo ao fim.</b></p>
   </div>
 </section>
 
@@ -445,7 +518,7 @@
         <small>Fica no seu bolso no 1º ano</small>
         <strong id="economia">R$ 2.903</strong>
         <span>Piscineiro: <b id="anual">R$ 3.000</b> por ano</span>
-        <span>Curso: <b>R$ 97</b>, uma vez só</span>
+        <span>Treinamento: <b>R$ 97</b>, uma vez só</span>
       </div>
       <a class="btn btn-calc" href="#planos">Solucionar</a>
       <p class="calc-fonte">Um piscineiro cobra, em média, de R$ 150 a R$ 300 por mês (Cronoshare, 2026). Conserto de bomba e vazamento continuam sendo com técnico.</p>
@@ -461,7 +534,7 @@
       <div>
         <span class="tag">Quem ensina</span>
         <h2>Uma loja de piscina <span class="hl">de verdade</span></h2>
-        <p style="margin-top:12px">O curso é do <b>Piscinão Soluções</b>, loja de piscinas em Araçatuba-SP. É o que a gente ensina todo dia no balcão, agora para quem mora longe também.</p>
+        <p style="margin-top:12px">O treinamento é do <b>Piscinão Soluções</b>, loja de piscinas em Araçatuba-SP. É o que a gente ensina todo dia no balcão, agora para quem mora longe também.</p>
         <div class="loja-cta">
           <a class="btn claro" href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">📸 @piscinaosolucoes</a>
           <a class="btn claro" id="linkWhats" href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">🛒 Sou de Araçatuba e região</a>
@@ -476,6 +549,11 @@
   <div class="wrap center">
     <h2>Escolha seu plano</h2>
     <p class="lead">Pagamento único, sem mensalidade. O acesso chega no seu e-mail na hora.</p>
+    <div class="qual-plano">
+      <p><b>A piscina está verde agora?</b> Resgate 24h, R$ 47</p>
+      <p><b>Quer cuidar sozinho, todo mês?</b> Sem Piscineiro, R$ 97</p>
+      <p><b>Quer saber tudo, até do seu tipo de piscina?</b> Premium, R$ 197</p>
+    </div>
     <div class="planos">
 
       <div class="plano">
@@ -543,7 +621,7 @@
           <li class="top">Tudo do Sem Piscineiro</li>
           <li>Vinil, fibra, alvenaria, montável, sal e poço</li>
           <li>Piscina parada: inverno e volta da temporada</li>
-          <li>O curso inteiro: 49 aulas e 15 apostilas em PDF</li>
+          <li>O treinamento inteiro: 49 aulas e 15 apostilas em PDF</li>
         </ul>
         <details class="aulas"><summary>Ver os 15 módulos (49 aulas)</summary>
           <p class="ant">Os 13 do Sem Piscineiro, mais:</p>
@@ -567,8 +645,8 @@
     <div class="faq">
       <details><summary>Tem vídeo de graça no YouTube. Por que pagar?</summary><p>Porque cada vídeo ensina de um jeito, e é isso que confunde. Aqui é uma ordem só, do começo ao fim, com calculadora e checklist.</p></details>
       <details><summary>Serve pra minha piscina?</summary><p>Serve para fibra, vinil, alvenaria e montável. O cuidado de cada tipo e as aulas de piscina de sal e de água de poço estão no Piscineiro Premium. Os produtos você acha em qualquer loja de piscina do Brasil.</p></details>
-      <details><summary>Dá pra parar de pagar piscineiro mesmo?</summary><p>Para limpar e tratar a água, sim. Conserto de bomba e vazamento continua sendo serviço de técnico, e o curso ensina a saber quando chamar um.</p></details>
-      <details><summary>Preciso comprar equipamento caro?</summary><p>Não. Fita de teste, peneira, escova e aspirador. O curso mostra o que você pode deixar na prateleira.</p></details>
+      <details><summary>Dá pra parar de pagar piscineiro mesmo?</summary><p>Para limpar e tratar a água, sim. Conserto de bomba e vazamento continua sendo serviço de técnico, e o treinamento ensina a saber quando chamar um.</p></details>
+      <details><summary>Preciso comprar equipamento caro?</summary><p>Não. Fita de teste, peneira, escova e aspirador. O treinamento mostra o que você pode deixar na prateleira.</p></details>
       <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, a Kiwify manda o acesso para o seu e-mail. Dá pra assistir no celular.</p></details>
     </div>
   </div>
@@ -598,7 +676,7 @@
 <footer>
   <div class="wrap">
     © Piscinão Soluções · Araçatuba-SP · Dúvidas: Direct do <a href="https://www.instagram.com/piscinaosolucoes/" target="_blank" rel="noopener">@piscinaosolucoes</a><br>
-    As doses do curso são referência. Siga sempre o rótulo dos produtos.
+    As doses do treinamento são referência. Siga sempre o rótulo dos produtos.
   </div>
 </footer>
 
@@ -634,6 +712,7 @@
   // Quem veio do direct (?cristalina) passa pela página toda: some o atalho do topo e o guia espera no final, com o nome do Método.
   if (new URLSearchParams(location.search).has('cristalina')) {
     document.getElementById('atalhoGuia').remove();
+    document.getElementById('avisoGuia').hidden = false;
     document.getElementById('tituloGuia').innerHTML = 'Aqui está o seu <span class="hl">Método Piscina Cristalina</span>';
   }
   if (CONFIG.whatsappLoja) document.getElementById('linkWhats').href = CONFIG.whatsappLoja;
@@ -649,18 +728,23 @@
   };
   r.addEventListener('input', atualiza); atualiza();
 
-  // legendas que trocam no celular do topo
-  const legendas = [
-    ['FIBRA OU <b>ALVENARIA?</b>', '👁 204 mil'],
-    ['AREIA <b>VOLTANDO</b> PRA PISCINA?', '👁 120 mil'],
-    ['RATO <b>BOIANDO</b> E…', '🐀 vídeo novo'],
-    ['ÁGUA VERDE: <b>8 PASSOS</b>', '👁 17 mil']
-  ];
-  let i = 0; const leg = document.getElementById('legenda'), selo = document.getElementById('seloViews');
-  setInterval(() => {
-    i = (i + 1) % legendas.length; leg.style.opacity = 0;
-    setTimeout(() => { leg.innerHTML = legendas[i][0]; selo.textContent = legendas[i][1]; leg.style.opacity = 1; }, 300);
-  }, 2600);
+  // vitrine: as aulas passam (sem som) só quando a seção aparece na tela; o nome da aula e a barrinha acompanham o vídeo
+  const aulasV = document.getElementById('aulasVitrine'), aulaNome = document.getElementById('aulaNome'), aulaProg = document.getElementById('aulaProg');
+  const trechos = [[0, 'Aula 1.1 · O caminho da água'], [3.0, 'Aula 5.2 · Água verde em 24 horas'], [5.8, 'Aula 2.4 · Como medir a água'],
+                   [8.6, 'Aula 11.2 · A válvula seletora'], [11.4, 'Aula 11.5 · Como aspirar a piscina']];
+  let trechoAtual = 0;
+  aulasV.muted = true;
+  aulasV.addEventListener('timeupdate', () => {
+    const t = aulasV.currentTime;
+    let k = 0; trechos.forEach(([ini], j) => { if (t >= ini) k = j; });
+    if (k !== trechoAtual) { trechoAtual = k; aulaNome.textContent = trechos[k][1]; }
+    const fimTrecho = k + 1 < trechos.length ? trechos[k + 1][0] : (aulasV.duration || t + 1);
+    aulaProg.style.width = Math.min(100, (t - trechos[k][0]) / (fimTrecho - trechos[k][0]) * 100) + '%';
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { aulasV.removeAttribute('autoplay'); aulasV.pause(); }
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { es[0].isIntersecting ? aulasV.play().catch(() => {}) : aulasV.pause(); }, { threshold:.25 }).observe(aulasV);
+  } else { aulasV.play().catch(() => {}); }
 
   // barra fixa no celular: aparece depois do topo e some quando os planos estão na tela
   const barra = document.getElementById('barra');
