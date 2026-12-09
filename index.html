@@ -61,9 +61,9 @@
 
   /* topo: água */
   .hero{ padding:34px 0 84px; }
-  .hero-grid{ display:grid; gap:28px; grid-template-areas:"titulo" "ad" "texto"; }
+  .hero-grid{ display:grid; gap:28px; grid-template-areas:"titulo" "comp" "texto"; }
   .hero-titulo{ grid-area:titulo; }
-  .hero-ad{ grid-area:ad; min-width:0; }
+  .hero-comp{ grid-area:comp; min-width:0; }
   .hero-texto{ grid-area:texto; }
   /* título com as cores do site antigo (pedido do dono): selo amarelo, "Piscina cristalina" branco e o resto amarelo.
      Sem sombra, chapado (pedido do dono). */
@@ -82,22 +82,22 @@
   .onda{ position:absolute; left:0; bottom:-1px; width:100%; height:46px; z-index:1; }
 
   /* antes e depois */
-  .ad{ --pos:50%; position:relative; aspect-ratio:1200/750; border-radius:var(--raio); overflow:hidden; background:#bfe3f3; border:4px solid #fff;
+  .comp{ --pos:50%; position:relative; aspect-ratio:1200/750; border-radius:var(--raio); overflow:hidden; background:#bfe3f3; border:4px solid #fff;
     box-shadow:0 20px 44px rgba(3,30,60,.35); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; }
-  .ad-img{ position:absolute; inset:0; }
-  .ad-img img{ width:100%; height:100%; object-fit:cover; pointer-events:none; }
-  .ad-depois{ clip-path:inset(0 0 0 var(--pos)); }
-  .ad-rot{ position:absolute; top:12px; background:rgba(7,42,71,.75); color:#fff; font-size:13px; font-weight:700; letter-spacing:.12em; padding:6px 10px; border-radius:6px; pointer-events:none; }
-  .ad-rot.esq{ left:12px; } .ad-rot.dir{ right:12px; background:rgba(11,120,194,.9); }
-  .ad-linha{ position:absolute; top:0; bottom:0; left:var(--pos); width:2px; margin-left:-1px; background:#fff; pointer-events:none; }
-  .ad-puxador{ position:absolute; top:50%; left:50%; width:42px; height:42px; margin:-21px 0 0 -21px; border-radius:50%; background:#fff; box-shadow:0 3px 12px rgba(7,42,71,.35);
+  .comp-img{ position:absolute; inset:0; }
+  .comp-img img{ width:100%; height:100%; object-fit:cover; pointer-events:none; }
+  .comp-depois{ clip-path:inset(0 0 0 var(--pos)); }
+  .comp-rot{ position:absolute; top:12px; background:rgba(7,42,71,.75); color:#fff; font-size:13px; font-weight:700; letter-spacing:.12em; padding:6px 10px; border-radius:6px; pointer-events:none; }
+  .comp-rot.esq{ left:12px; } .comp-rot.dir{ right:12px; background:rgba(11,120,194,.9); }
+  .comp-linha{ position:absolute; top:0; bottom:0; left:var(--pos); width:2px; margin-left:-1px; background:#fff; pointer-events:none; }
+  .comp-puxador{ position:absolute; top:50%; left:50%; width:42px; height:42px; margin:-21px 0 0 -21px; border-radius:50%; background:#fff; box-shadow:0 3px 12px rgba(7,42,71,.35);
     display:flex; align-items:center; justify-content:center; pointer-events:auto; }
-  .ad-rodape{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px; }
-  .ad-abas{ display:inline-flex; background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.8); border-radius:11px; padding:3px; }
-  .ad-abas[hidden]{ display:none; }
-  .ad-aba{ min-height:44px; border:0; background:none; color:var(--marinho); font:700 16px/1 'Plus Jakarta Sans',sans-serif; padding:8px 16px; border-radius:8px; cursor:pointer; }
-  .ad-aba.ativo{ background:#fff; color:var(--tinta); }
-  .ad-obs{ font-size:15.5px; font-weight:600; color:#fff; margin:0; text-align:center; }
+  .comp-rodape{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px; }
+  .comp-abas{ display:inline-flex; background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.8); border-radius:11px; padding:3px; }
+  .comp-abas[hidden]{ display:none; }
+  .comp-aba{ min-height:44px; border:0; background:none; color:var(--marinho); font:700 16px/1 'Plus Jakarta Sans',sans-serif; padding:8px 16px; border-radius:8px; cursor:pointer; }
+  .comp-aba.ativo{ background:#fff; color:var(--tinta); }
+  .comp-obs{ font-size:15.5px; font-weight:600; color:#fff; margin:0; text-align:center; }
 
   /* como é o treinamento */
   .formato{ display:grid; gap:32px; grid-template-areas:"cab" "video" "pontos"; }
@@ -229,8 +229,8 @@
   @media (min-width:640px){
     .acoes{ flex-direction:row; align-items:center; gap:22px; }
     .acoes .btn{ width:auto; }
-    .ad-rodape{ flex-direction:row; justify-content:space-between; }
-    .ad-obs{ text-align:right; }
+    .comp-rodape{ flex-direction:row; justify-content:space-between; }
+    .comp-obs{ text-align:right; }
     .gratis{ grid-template-columns:190px 1fr; gap:44px; text-align:left; padding:40px 48px; }
     .gratis .btn{ width:auto; display:inline-flex; }
     .capa-pdf{ width:175px; }
@@ -242,7 +242,7 @@
     header .btn{ min-height:46px; padding:9px 22px; }
     .hero{ padding:72px 0 124px; }
     .onda{ height:70px; }
-    .hero-grid{ grid-template-columns:1fr 1.1fr; grid-template-areas:"titulo ad" "texto ad"; gap:0 64px; align-items:center; }
+    .hero-grid{ grid-template-columns:1fr 1.1fr; grid-template-areas:"titulo comp" "texto comp"; gap:0 64px; align-items:center; }
     .hero-titulo{ align-self:end; }
     .hero-texto{ align-self:start; padding-top:20px; }
     .formato{ grid-template-columns:minmax(0,1.05fr) .95fr; grid-template-areas:"video cab" "video pontos"; gap:28px 64px; align-items:center; }
@@ -281,16 +281,16 @@
       <span class="sobre">Treinamento em vídeo</span>
       <h1>Piscina cristalina <span>sem pagar piscineiro.</span></h1>
     </div>
-    <div class="hero-ad">
-      <div class="ad" id="ad">
-        <div class="ad-img" id="adAntes"></div>
-        <div class="ad-img ad-depois" id="adDepois"></div>
-        <span class="ad-rot esq">ANTES</span><span class="ad-rot dir">DEPOIS</span>
-        <div class="ad-linha"><span class="ad-puxador" id="adPuxador" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#0b2f4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="hero-comp">
+      <div class="comp" id="comp">
+        <div class="comp-img" id="compAntes"></div>
+        <div class="comp-img comp-depois" id="compDepois"></div>
+        <span class="comp-rot esq">ANTES</span><span class="comp-rot dir">DEPOIS</span>
+        <div class="comp-linha"><span class="comp-puxador" id="compPuxador" tabindex="0" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#0b2f4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
-      <div class="ad-rodape">
-        <div class="ad-abas" id="adAbas"></div>
-        <p class="ad-obs" id="adObs">Arraste para comparar. Imagens ilustrativas em 3D.</p>
+      <div class="comp-rodape">
+        <div class="comp-abas" id="compAbas"></div>
+        <p class="comp-obs" id="compObs">Arraste para comparar. Imagens ilustrativas em 3D.</p>
       </div>
     </div>
     <div class="hero-texto">
@@ -613,19 +613,19 @@
     { aba:'Fibra',     antes:'assets/3d-fibra-turva.jpg',      depois:'assets/3d-fibra-cristalina.jpg',     legenda:'Piscina de fibra: de turva para cristalina' },
     { aba:'Montável',  antes:'assets/3d-montavel-leitosa.jpg', depois:'assets/3d-montavel-cristalina.jpg',  legenda:'Piscina montável: de leitosa para cristalina' }
   ];
-  const ad = document.getElementById('ad'), abas = document.getElementById('adAbas'), pux = document.getElementById('adPuxador');
+  const ad = document.getElementById('comp'), abas = document.getElementById('compAbas'), pux = document.getElementById('compPuxador');
   const fotos = CONFIG.fotosAntesDepois || [];
   const exemplos = fotos.length ? fotos.map(f => ({ aba:f.titulo, antes:f.antes, depois:f.depois, legenda:f.titulo })) : EXEMPLOS;
-  if (fotos.length) document.getElementById('adObs').textContent = 'Arraste para comparar.';
+  if (fotos.length) document.getElementById('compObs').textContent = 'Arraste para comparar.';
   const mostraAD = k => {
     const ex = exemplos[k];
     [...abas.children].forEach((b, j) => b.classList.toggle('ativo', j === k));
-    document.getElementById('adAntes').innerHTML = `<img src="${ex.antes}" alt="Antes: ${ex.legenda}" width="1200" height="750">`;
-    document.getElementById('adDepois').innerHTML = `<img src="${ex.depois}" alt="Depois: ${ex.legenda}" width="1200" height="750">`;
+    document.getElementById('compAntes').innerHTML = `<img src="${ex.antes}" alt="Antes: ${ex.legenda}" width="1200" height="750">`;
+    document.getElementById('compDepois').innerHTML = `<img src="${ex.depois}" alt="Depois: ${ex.legenda}" width="1200" height="750">`;
   };
   exemplos.forEach((ex, k) => {
     const b = document.createElement('button');
-    b.className = 'ad-aba'; b.textContent = ex.aba; b.addEventListener('click', () => mostraAD(k));
+    b.className = 'comp-aba'; b.textContent = ex.aba; b.addEventListener('click', () => mostraAD(k));
     abas.appendChild(b);
   });
   if (exemplos.length < 2) abas.hidden = true;
