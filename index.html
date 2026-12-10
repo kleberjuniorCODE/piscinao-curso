@@ -550,7 +550,7 @@
 
   document.querySelectorAll('[data-checkout]').forEach(a => {
     const url = CONFIG.checkout[a.dataset.checkout];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    if (url) a.href = url;   // abre na mesma aba: dentro do Instagram, aba nova pode abrir em branco
   });
   if (CONFIG.guiaGratis) { const g = document.getElementById('linkGuia'); g.href = CONFIG.guiaGratis; g.removeAttribute('download'); g.target = '_blank'; g.nextElementSibling.remove(); }
   // Quem veio do direct (?cristalina) passa pela página toda; o guia espera junto dos planos, com o nome do Método.
@@ -803,7 +803,14 @@
       const preco = card && card.querySelector('.preco');
       const valor = Number(((preco && preco.textContent) || '').replace(/\D/g, '')) || 0;
       const rotulo = valor || a.dataset.checkout;
-      a.addEventListener('click', () => marca('clicou_plano_' + rotulo, { evento: 'InitiateCheckout', dados: { value: valor, currency: 'BRL', content_name: a.dataset.checkout } }));
+      a.addEventListener('click', e => {
+        marca('clicou_plano_' + rotulo, { evento: 'InitiateCheckout', dados: { value: valor, currency: 'BRL', content_name: a.dataset.checkout } });
+        // com medição ligada, espera um instante para o clique ser registrado antes de ir ao pagamento
+        if ((RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          setTimeout(() => { location.href = a.href; }, 200);
+        }
+      });
       const mods = card && card.querySelector('details.aulas');
       if (mods) mods.addEventListener('toggle', () => { if (mods.open) marca('abriu_modulos_' + rotulo); });
       try {
