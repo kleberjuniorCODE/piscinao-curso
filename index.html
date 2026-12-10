@@ -660,5 +660,178 @@
     dica.observe(ad);
   }
 </script>
+
+<script>
+  /* ========= RASTREIO: TROQUE AQUI =========
+     Cole os códigos abaixo e cada ferramenta liga sozinha. Vazio = desligada (nada é carregado).
+     Para testar: abra a página com ?teste no fim do endereço. Aparece um quadro com cada passo registrado.
+     Links do direct, um por Reel:  https://metodo.piscinao.com/?cristalina&utm_source=instagram&utm_medium=direct&utm_campaign=r116 */
+  const RASTREIO = {
+    clarity:   '',   // Microsoft Clarity: ID do projeto (clarity.microsoft.com > Configurações > Visão geral)
+    pixelMeta: '',   // Pixel da Meta: só os números (Gerenciador de Eventos > Fontes de dados)
+    ga4:       ''    // Google Analytics 4: G-XXXXXXXXXX (opcional)
+  };
+  /* ======================================== */
+
+  (() => {
+    const q = new URLSearchParams(location.search);
+    const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+    // ---- de onde a pessoa veio ----
+    const ua = navigator.userAgent;
+    const app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : 'navegador';
+    const desta = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (q.get(k)) desta[k] = q.get(k).slice(0, 60); });
+    if (q.has('cristalina')) { desta.utm_source = desta.utm_source || 'instagram'; desta.utm_medium = desta.utm_medium || 'direct'; }
+    if (!desta.utm_source && document.referrer) {
+      try { const h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname) { desta.utm_source = h; desta.utm_medium = 'link'; } } catch (e) {}
+    }
+    if (!desta.utm_source && app !== 'navegador') { desta.utm_source = app; desta.utm_medium = 'app'; }
+    let primeira = ler('pcs_origem');
+    if (!primeira || Date.now() - primeira.t > 30 * 864e5) {
+      primeira = Object.assign({ utm_source: 'direto', utm_medium: 'nenhum' }, desta, { t: Date.now() });
+      gravar('pcs_origem', primeira);
+    }
+    const origem = desta.utm_source ? desta : primeira;   // vale a origem desta visita; sem nenhuma, a da primeira vez
+    let vid = ler('pcs_vid');
+    if (!vid) { vid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); gravar('pcs_vid', vid); }
+    const visitas = (ler('pcs_visitas') || 0) + 1; gravar('pcs_visitas', visitas);
+
+    // ---- liga as ferramentas que tiverem código ----
+    if (RASTREIO.clarity) {
+      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', RASTREIO.clarity);
+      clarity('identify', vid);
+      clarity('set', 'origem', origem.utm_source);
+      clarity('set', 'meio', origem.utm_medium || '');
+      if (origem.utm_campaign) clarity('set', 'campanha', origem.utm_campaign);
+      clarity('set', 'app', app);
+      clarity('set', 'visita_numero', String(visitas));
+      clarity('set', 'veio_do_direct', q.has('cristalina') ? 'sim' : 'nao');
+    }
+    if (RASTREIO.pixelMeta) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', RASTREIO.pixelMeta);
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', { content_name: 'Treinamento Piscina Sem Piscineiro' });
+    }
+    if (RASTREIO.ga4) {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + RASTREIO.ga4; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', RASTREIO.ga4);
+    }
+    if (RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) {
+      const f = document.querySelector('footer .wrap');
+      if (f) f.insertAdjacentHTML('beforeend', '<br><small>Esta página usa ferramentas de medição (Microsoft Clarity e Meta) para entender como ela é usada.</small>');
+    }
+
+    // ---- modo teste: quadro com cada passo ----
+    let quadro = null;
+    if (q.has('teste')) {
+      quadro = document.createElement('div');
+      quadro.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;max-width:280px;max-height:45vh;overflow:auto;background:rgba(11,47,79,.94);color:#fff;font:12px/1.45 monospace;padding:8px 10px;border-radius:8px;pointer-events:none';
+      const linha = t => { const d = document.createElement('div'); d.textContent = t; quadro.appendChild(d); quadro.scrollTop = quadro.scrollHeight; };
+      quadro.linha = linha;
+      document.body.appendChild(quadro);
+      linha('RASTREIO (modo teste)');
+      linha('origem: ' + origem.utm_source + ' / ' + (origem.utm_medium || '-') + ' / ' + (origem.utm_campaign || '-'));
+      linha('app: ' + app + ' · visita ' + visitas + ' · id ' + vid);
+      linha('ligado: ' + (['clarity', 'pixelMeta', 'ga4'].filter(k => RASTREIO[k]).join(', ') || 'nada (sem códigos)'));
+    }
+
+    // ---- registra um passo (uma vez por visita) ----
+    const feitos = new Set();
+    const marca = (nome, meta) => {
+      if (feitos.has(nome)) return;
+      feitos.add(nome);
+      if (window.clarity) clarity('event', nome);
+      if (window.fbq) { fbq('trackCustom', nome); if (meta) fbq('track', meta.evento, meta.dados); }
+      if (window.gtag && RASTREIO.ga4) gtag('event', nome);
+      if (quadro) quadro.linha('+ ' + nome + (meta ? ' (' + meta.evento + ')' : ''));
+    };
+    window.pcsMarca = marca;
+    marca('visitou');
+
+    // até onde rolou
+    let maxRol = 0;
+    const rolagem = () => {
+      const alto = document.documentElement.scrollHeight - innerHeight;
+      const p = alto > 0 ? scrollY / alto * 100 : 100;
+      [25, 50, 75, 100].forEach(n => {
+        if (p >= n - 1 && maxRol < n) { maxRol = n; marca('rolou_' + n); if (window.clarity) clarity('set', 'rolagem_max', String(n)); }
+      });
+    };
+    addEventListener('scroll', rolagem, { passive: true });
+
+    // quais partes da página apareceram (a parte cruza o meio da tela)
+    const partes = [
+      ['antes_depois', document.getElementById('comp')],
+      ['aulas', (document.getElementById('aulasVitrine') || document.body).closest('section')],
+      ['area_membros', document.querySelector('.area-sec')],
+      ['loja', document.querySelector('.loja-sec')],
+      ['planos', document.getElementById('planos')],
+      ['duvidas', document.querySelector('.faq-sec')],
+      ['guia', document.getElementById('guia-gratis')]
+    ].filter(p => p[1]);
+    let maisLonge = -1;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = Number(e.target.dataset.parteN), nome = partes[i][0];
+        marca('viu_' + nome);
+        if (i > maisLonge) { maisLonge = i; if (window.clarity) clarity('set', 'parte_mais_longe', nome); }
+      }), { rootMargin: '-25% 0px -25% 0px' });
+      partes.forEach(([, el], i) => { el.dataset.parteN = i; io.observe(el); });
+    }
+
+    // cliques
+    [
+      ['header a.btn[href="#planos"]', 'clicou_ver_planos_cabecalho'],
+      ['.hero .acoes a.btn', 'clicou_conhecer_planos'],
+      ['.btn-assistir', 'clicou_assistir_aulas'],
+      ['#barra a.btn', 'clicou_barra_planos'],
+      ['#avisoGuia', 'clicou_aviso_guia'],
+      ['#atalhoGuia', 'clicou_atalho_guia']
+    ].forEach(([sel, nome]) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', () => marca(nome))));
+
+    const lg = document.getElementById('linkGuia');
+    if (lg) lg.addEventListener('click', () => marca('baixou_guia', { evento: 'Lead', dados: { content_name: 'Guia grátis' } }));
+
+    const comp = document.getElementById('comp');
+    if (comp) comp.addEventListener('pointerdown', () => marca('mexeu_antes_depois'));
+    const abasComp = document.getElementById('compAbas');
+    if (abasComp) abasComp.addEventListener('click', e => { if (e.target.closest('button')) marca('trocou_aba_antes_depois'); });
+
+    document.querySelectorAll('.faq details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) marca('abriu_duvida_' + (i + 1)); }));
+
+    // botões dos planos: registra o clique e leva a origem até a Kiwify
+    document.querySelectorAll('[data-checkout]').forEach(a => {
+      const card = a.closest('.plano');
+      const preco = card && card.querySelector('.preco');
+      const valor = Number(((preco && preco.textContent) || '').replace(/\D/g, '')) || 0;
+      const rotulo = valor || a.dataset.checkout;
+      a.addEventListener('click', () => marca('clicou_plano_' + rotulo, { evento: 'InitiateCheckout', dados: { value: valor, currency: 'BRL', content_name: a.dataset.checkout } }));
+      const mods = card && card.querySelector('details.aulas');
+      if (mods) mods.addEventListener('toggle', () => { if (mods.open) marca('abriu_modulos_' + rotulo); });
+      try {
+        const u = new URL(a.href);
+        if (/(^|\.)kiwify\.com\.br$/.test(u.hostname)) {
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (origem[k]) u.searchParams.set(k, origem[k]); });
+          u.searchParams.set('src', [origem.utm_source, origem.utm_campaign].filter(Boolean).join('_'));
+          u.searchParams.set('sck', vid);
+          a.href = u.toString();
+        }
+      } catch (e) {}
+    });
+
+    // tempo com a página aberta na tela
+    let ativo = 0;
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      ativo += 5;
+      [[15, 'ficou_15s'], [45, 'ficou_45s'], [120, 'ficou_2min'], [300, 'ficou_5min']].forEach(([s, nome]) => { if (ativo >= s) marca(nome); });
+    }, 5000);
+  })();
+</script>
 </body>
 </html>
