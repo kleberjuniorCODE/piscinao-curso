@@ -70,12 +70,9 @@
   .hero .sobre{ display:inline-block; background:#ffd84a; color:var(--marinho); padding:7px 15px; border-radius:99px; font-weight:800; letter-spacing:.1em; margin-bottom:16px; }
   .hero h1{ color:#fff; font-size:clamp(40px,10.5vw,58px); }
   .hero h1 span{ color:#ffd84a; }
-  .aviso-guia{ background:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.85); color:var(--marinho); font-size:16px; font-weight:600; padding:12px 14px; display:block; text-decoration:none; border-radius:10px; margin:0 0 20px; }
-  .aviso-guia[hidden]{ display:none; }
   .hero .lead{ margin:0; color:var(--marinho); }
   .hero .lead b{ color:var(--marinho); font-weight:800; }
   .acoes{ display:flex; flex-direction:column; gap:10px; margin-top:4px; }
-  .link-guia{ color:#fff; font-weight:700; text-decoration:underline; text-decoration-color:rgba(255,255,255,.6); text-underline-offset:4px; text-align:center; padding:8px; }
   .fatos{ list-style:none; padding:0; margin:20px 0 0; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:16.5px; font-weight:700; color:var(--marinho); }
   .fatos li{ display:flex; align-items:center; gap:8px; }
   .fatos li::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--marinho); }
@@ -199,8 +196,10 @@
 
   /* guia grátis: o cartão amarelo do site antigo, com a capa do PDF */
   .gratis{ display:grid; gap:24px; align-items:center; background:linear-gradient(135deg,#fff3c4,#ffdf73); border-radius:24px; padding:30px 22px; text-align:center; box-shadow:0 16px 40px rgba(160,110,0,.14); }
-  .gratis h2{ color:var(--tinta); font-size:clamp(26px,5.6vw,36px); text-wrap:balance; }
-  .gratis h2 span{ color:var(--piscina); }
+  .gratis h3{ color:var(--tinta); font-size:clamp(23px,5vw,30px); line-height:1.15; text-wrap:balance; }
+  .gratis h3 span{ color:var(--piscina); }
+  .gratis p{ margin:10px 0 0; font-size:16.5px; color:#4a3d0d; }
+  .planos-sec .gratis{ max-width:440px; margin:44px auto 0; scroll-margin-top:90px; }
   .gratis .btn{ margin-top:20px; }
   .gratis small{ display:block; margin-top:10px; font-size:16px; color:#5e4c10; }
   .capa-pdf{ width:150px; aspect-ratio:210/297; margin:0 auto; border-radius:10px; overflow:hidden; position:relative; transform:rotate(-4deg); box-shadow:0 18px 30px rgba(120,80,0,.3);
@@ -232,6 +231,7 @@
     .comp-rodape{ flex-direction:row; justify-content:space-between; }
     .comp-obs{ text-align:right; }
     .gratis{ grid-template-columns:190px 1fr; gap:44px; text-align:left; padding:40px 48px; }
+    .planos-sec .gratis{ max-width:780px; }
     .gratis .btn{ width:auto; display:inline-flex; }
     .capa-pdf{ width:175px; }
   }
@@ -277,7 +277,6 @@
 <section class="hero agua viva" id="topo">
   <div class="wrap hero-grid">
     <div class="hero-titulo">
-      <a class="aviso-guia" id="avisoGuia" href="#guia-gratis" hidden>Seu guia grátis está no final da página. <b>Toque aqui para ir até ele.</b></a>
       <span class="sobre">Treinamento em vídeo</span>
       <h1>Piscina cristalina <span>sem pagar piscineiro.</span></h1>
     </div>
@@ -296,7 +295,6 @@
     <div class="hero-texto">
       <div class="acoes">
         <a class="btn" href="#planos">Conhecer os planos</a>
-        <a class="link-guia" id="atalhoGuia" href="#guia-gratis">Baixar o guia gratuito</a>
       </div>
     </div>
   </div>
@@ -485,6 +483,23 @@
 
     </div>
     <p class="upgrade">Quer trocar de plano depois? Você paga apenas a diferença.</p>
+
+    <!-- Guia grátis junto dos planos: uma prévia do treinamento, para quem ainda não decidiu -->
+    <div class="gratis" id="guia-gratis">
+      <div class="capa-pdf" aria-hidden="true">
+        <div class="g">GRÁTIS</div>
+        <div class="m">PISCINÃO SOLUÇÕES</div>
+        <div class="t">Guia Rápido da Piscina <span>Cristalina</span></div>
+        <div class="b"></div>
+      </div>
+      <div>
+        <h3 id="tituloGuia">Ainda não decidiu? <span>Veja uma prévia grátis.</span></h3>
+        <p>O Guia Rápido da Piscina Cristalina traz o básico do treinamento. No final dele, cada plano abre direto o pagamento.</p>
+        <!-- Para capturar o e-mail, troque o link abaixo pelo produto gratuito da Kiwify (no bloco TROQUE AQUI). -->
+        <a class="btn sec" id="linkGuia" href="guia-gratis-piscina.pdf" download>Baixar a prévia grátis</a>
+        <small>PDF de 12 páginas, todo ilustrado.</small>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -502,25 +517,6 @@
   </div>
 </section>
 
-<!-- 7. GUIA GRÁTIS: o bloco do site antigo, com a capa do PDF -->
-<section id="guia-gratis">
-  <div class="wrap">
-    <div class="gratis">
-      <div class="capa-pdf" aria-hidden="true">
-        <div class="g">GRÁTIS</div>
-        <div class="m">PISCINÃO SOLUÇÕES</div>
-        <div class="t">Guia Rápido da Piscina <span>Cristalina</span></div>
-        <div class="b"></div>
-      </div>
-      <div>
-        <h2 id="tituloGuia">Ainda não decidiu? <span>Comece pelo guia grátis.</span></h2>
-        <!-- Para capturar o e-mail, troque o link abaixo pelo produto gratuito da Kiwify (no bloco TROQUE AQUI). -->
-        <a class="btn" id="linkGuia" href="guia-gratis-piscina.pdf" download>Baixar o guia grátis</a>
-        <small>PDF de 12 páginas, todo ilustrado.</small>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -557,11 +553,10 @@
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
   });
   if (CONFIG.guiaGratis) { const g = document.getElementById('linkGuia'); g.href = CONFIG.guiaGratis; g.removeAttribute('download'); g.target = '_blank'; g.nextElementSibling.remove(); }
-  // Quem veio do direct (?cristalina) passa pela página toda: some o atalho do topo e o guia espera no final, com o nome do Método.
+  // Quem veio do direct (?cristalina) passa pela página toda; o guia espera junto dos planos, com o nome do Método.
   if (new URLSearchParams(location.search).has('cristalina')) {
-    document.getElementById('atalhoGuia').remove();
-    document.getElementById('avisoGuia').hidden = false;
-    document.getElementById('tituloGuia').textContent = 'Aqui está o seu Método Piscina Cristalina.';
+    document.getElementById('tituloGuia').innerHTML = 'Aqui está o seu <span>Método Piscina Cristalina.</span>';
+    document.getElementById('linkGuia').textContent = 'Baixar o guia grátis';
   }
 
   const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -770,8 +765,8 @@
       ['area_membros', document.querySelector('.area-sec')],
       ['loja', document.querySelector('.loja-sec')],
       ['planos', document.getElementById('planos')],
-      ['duvidas', document.querySelector('.faq-sec')],
-      ['guia', document.getElementById('guia-gratis')]
+      ['guia', document.getElementById('guia-gratis')],
+      ['duvidas', document.querySelector('.faq-sec')]
     ].filter(p => p[1]);
     let maisLonge = -1;
     if ('IntersectionObserver' in window) {
@@ -789,9 +784,7 @@
       ['header a.btn[href="#planos"]', 'clicou_ver_planos_cabecalho'],
       ['.hero .acoes a.btn', 'clicou_conhecer_planos'],
       ['.btn-assistir', 'clicou_assistir_aulas'],
-      ['#barra a.btn', 'clicou_barra_planos'],
-      ['#avisoGuia', 'clicou_aviso_guia'],
-      ['#atalhoGuia', 'clicou_atalho_guia']
+      ['#barra a.btn', 'clicou_barra_planos']
     ].forEach(([sel, nome]) => document.querySelectorAll(sel).forEach(el => el.addEventListener('click', () => marca(nome))));
 
     const lg = document.getElementById('linkGuia');
