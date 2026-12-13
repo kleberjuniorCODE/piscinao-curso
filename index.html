@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  // Teste A/B (desde 13/12/2026): metade das pessoas vê a página simples (funil B, em /facil/), sorteada na primeira visita.
+  // O sorteio fica guardado no navegador. Para ver uma das duas de propósito: ?funil=a ou ?funil=b no fim do endereço.
+  (function () {
+    try {
+      var f = new URLSearchParams(location.search).get('funil');
+      if (f !== 'a' && f !== 'b') f = localStorage.getItem('pcs_funil');
+      if (f !== 'a' && f !== 'b') f = Math.random() < 0.5 ? 'a' : 'b';
+      localStorage.setItem('pcs_funil', f);
+      if (f === 'b') { sessionStorage.setItem('pcs_ref', document.referrer); location.replace('/facil/' + location.search + location.hash); }
+    } catch (e) {}
+  })();
+</script>
 <meta name="theme-color" content="#0b6fb5">
 <title>Piscina Sem Piscineiro · Piscinão</title>
 <meta name="description" content="Aprenda a ordem certa para cuidar da sua piscina sozinho, em 15 minutos por semana. Treinamento com aulas 3D do Piscinão Soluções.">
@@ -697,6 +710,7 @@
     if (RASTREIO.clarity) {
       (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', RASTREIO.clarity);
       clarity('identify', vid);
+      clarity('set', 'funil', 'a');
       clarity('set', 'origem', origem.utm_source);
       clarity('set', 'meio', origem.utm_medium || '');
       if (origem.utm_campaign) clarity('set', 'campanha', origem.utm_campaign);
@@ -728,7 +742,7 @@
       const linha = t => { const d = document.createElement('div'); d.textContent = t; quadro.appendChild(d); quadro.scrollTop = quadro.scrollHeight; };
       quadro.linha = linha;
       document.body.appendChild(quadro);
-      linha('RASTREIO (modo teste)');
+      linha('RASTREIO (modo teste) · FUNIL A');
       linha('origem: ' + origem.utm_source + ' / ' + (origem.utm_medium || '-') + ' / ' + (origem.utm_campaign || '-'));
       linha('app: ' + app + ' · visita ' + visitas + ' · id ' + vid);
       linha('ligado: ' + (['clarity', 'pixelMeta', 'ga4'].filter(k => RASTREIO[k]).join(', ') || 'nada (sem códigos)'));
@@ -746,6 +760,7 @@
     };
     window.pcsMarca = marca;
     marca('visitou');
+    marca('funil_a');
 
     // até onde rolou
     let maxRol = 0;
@@ -817,7 +832,7 @@
         const u = new URL(a.href);
         if (/(^|\.)kiwify\.com\.br$/.test(u.hostname)) {
           ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (origem[k]) u.searchParams.set(k, origem[k]); });
-          u.searchParams.set('src', [origem.utm_source, origem.utm_campaign].filter(Boolean).join('_'));
+          u.searchParams.set('src', [origem.utm_source, origem.utm_campaign, 'a'].filter(Boolean).join('_'));   // "_a" = funil A (esta página); a página simples usa "_b"
           u.searchParams.set('sck', vid);
           a.href = u.toString();
         }
