@@ -189,7 +189,7 @@
       ]},
       leitosa: { titulo: 'Ela ficou branca logo depois de quê?', opcoes: [
         { id: 'barrilha', texto: 'Depois de pôr barrilha', img: 'produto-barrilha', caso: 'leitosa', nota: 'Foi a barrilha: não ponha mais barrilha agora.' },
-        { id: 'supercloracao', texto: 'Depois de pôr cloro forte', img: 'produto-cloro', caso: 'verde', nota: 'Ficou esbranquiçada logo depois da supercloração? Não é leitosa: é alga morta boiando. Siga o passo a passo da água verde até a decantação.' },
+        { id: 'supercloracao', texto: 'Depois de pôr cloro forte', img: 'produto-cloro', caso: 'algamorta', nota: 'A alga morreu, mas ainda está na água. Agora o caminho é decantar e aspirar, sem mais cloro.' },
         { id: 'aos_poucos', texto: 'Foi ficando assim aos poucos', img: 'agua-leitosa', caso: 'leitosa', nota: 'pH e alcalinidade altos por muito tempo soltam o calcário aos poucos.' },
         { id: 'nao_sei', texto: 'Não sei', img: '?', caso: 'leitosa' }
       ]},
@@ -227,33 +227,31 @@
     verde: { titulo: 'Sua piscina está com algas.',
       oque: 'São algas. Elas aparecem quando o cloro acaba, ou quando ele está na água mas não trabalha. O motivo mais comum é o pH alto, que deixa o cloro fraco.',
       passo: 'Não comece pelo cloro. Primeiro a alcalinidade, depois o pH, e só então a supercloração, no fim da tarde. E escove tudo.',
-      modulo: 'No treinamento, o Módulo 5 mostra tudo em vídeo, com a linha do tempo das 24 horas e as doses pelo tamanho da sua piscina.',
-      guia: '../guias/guia-agua-verde.pdf', guiaTexto: 'Baixe o guia da água verde, com o passo a passo na ordem certa.' },
+      modulo: 'No treinamento, o Módulo 5 mostra tudo em vídeo, com a linha do tempo das 24 horas e as doses pelo tamanho da sua piscina.' },
+    algamorta: { titulo: 'Sua água está branca de alga morta.',
+      oque: 'Não é água leitosa. O cloro forte matou as algas, e elas ficaram boiando na água. É sinal de que a supercloração funcionou.',
+      passo: 'Não ponha mais cloro nem barrilha. Acerte a alcalinidade e o pH, use o decantador conforme o rótulo, deixe a bomba desligada de 8 a 12 horas e aspire com a válvula em DRENAR.',
+      modulo: 'No treinamento, o Módulo 5 mostra em vídeo a supercloração e a decantação, passo a passo.' },
     leitosa: { titulo: 'Sua água está leitosa.',
       oque: 'Quase sempre é pH ou alcalinidade alto demais. O branco é calcário que se soltou na água.',
       passo: 'Baixe o pH aos poucos, com o redutor de pH, e deixe o filtro ligado. Não jogue outros produtos por cima.',
-      modulo: 'No treinamento, o Módulo 7 mostra em vídeo como baixar o pH em partes, sem errar.',
-      guia: '../guias/guia-agua-leitosa.pdf', guiaTexto: 'Baixe o guia da água leitosa, com o passo a passo e a ficha para anotar.' },
+      modulo: 'No treinamento, o Módulo 7 mostra em vídeo como baixar o pH em partes, sem errar.' },
     turva: { titulo: 'Sua água está turva.',
       oque: 'É sujeira fina, tão pequena que passa pela areia do filtro, ou pH e alcalinidade altos.',
       passo: 'Acerte o pH, faça a retrolavagem (lavar o filtro ao contrário) e use o clarificante.',
-      modulo: 'No treinamento, o Módulo 6 mostra em vídeo como clarear, decantar e aspirar em DRENAR.',
-      guia: '../guias/guia-agua-turva-barro.pdf', guiaTexto: 'Baixe o guia da água turva, com os 5 motivos e o passo a passo.' },
-    barro: { titulo: 'Sua piscina está com barro.', guiaId: 'turva',
+      modulo: 'No treinamento, o Módulo 6 mostra em vídeo como clarear, decantar e aspirar em DRENAR.' },
+    barro: { titulo: 'Sua piscina está com barro.',
       oque: 'É muita terra de uma vez, como depois de chuva forte ou enxurrada. O filtro sozinho não dá conta.',
       passo: 'Acerte a alcalinidade e o pH, use o decantador, deixe a bomba desligada de 8 a 12 horas e aspire com a válvula em DRENAR.',
-      modulo: 'No treinamento, o Módulo 6 mostra em vídeo como decantar e aspirar em DRENAR, passo a passo.',
-      guia: '../guias/guia-agua-turva-barro.pdf', guiaTexto: 'Baixe o guia da água turva ou com barro, com o passo a passo da decantação.' },
+      modulo: 'No treinamento, o Módulo 6 mostra em vídeo como decantar e aspirar em DRENAR, passo a passo.' },
     ferro: { titulo: 'Sua água tem metal, geralmente ferro.',
       oque: 'É metal dissolvido, geralmente ferro ou manganês, muito comum em água de poço. Ele fica invisível até o cloro entrar.',
       passo: 'Pare de pôr cloro, use o eliminador de metais conforme o rótulo e depois decante.',
-      modulo: 'No treinamento, o Módulo 8 mostra em vídeo como tirar o ferro e as manchas.',
-      guia: '../guias/guia-agua-marrom-ferro.pdf', guiaTexto: 'Baixe o guia da água marrom, com o teste da vitamina C e o passo a passo.' },
+      modulo: 'No treinamento, o Módulo 8 mostra em vídeo como tirar o ferro e as manchas.' },
     manter: { titulo: 'Sua piscina está boa. Agora é manter.',
       oque: 'Com os 3 números no lugar (alcalinidade, pH e cloro), a água fica cristalina.',
       passo: 'Meça a água toda semana com a fita e corrija na ordem certa: alcalinidade, depois pH, depois cloro.',
-      modulo: 'No treinamento, o Módulo 12 mostra a rotina de 15 minutos por semana, e a calculadora faz as doses pelos litros da sua piscina.',
-      guia: '../guia-gratis-piscina.pdf', guiaTexto: 'Baixe o guia rápido da piscina cristalina.' }
+      modulo: 'No treinamento, o Módulo 12 mostra a rotina de 15 minutos por semana, e a calculadora faz as doses pelos litros da sua piscina.' }
   };
 
   document.querySelectorAll('[data-checkout]').forEach(a => { const u = CONFIG.checkout[a.dataset.checkout]; if (u) a.href = u; });
@@ -309,8 +307,9 @@
     $('resNota').hidden = !resp.detalhe.nota; $('resNota').textContent = resp.detalhe.nota || '';
     $('resTipo').textContent = resp.tipo.dica;
     $('resModulo').textContent = c.modulo;
-    $('resGuiaTexto').textContent = c.guiaTexto;
-    $('linkGuia').href = c.guia;
+    // um guia grátis para cada caminho: guias/guia-<cor>-<2ª resposta>.pdf (ex.: guia-leitosa-supercloracao.pdf)
+    $('resGuiaTexto').textContent = 'Baixe o guia grátis do seu caso, com o passo a passo na ordem certa.';
+    $('linkGuia').href = '../guias/guia-' + (resp.cor.id + '-' + resp.detalhe.id).replace(/_/g, '-') + '.pdf';
     mostra('resultado');
     aoResultado(id);
   }
@@ -419,7 +418,7 @@
         try { const u = new URL(a.href); if (/(^|\.)kiwify\.com\.br$/.test(u.hostname)) { u.searchParams.set('src', [origem.utm_source, origem.utm_campaign, id, 'c'].filter(Boolean).join('_')); a.href = u.toString(); } } catch (e) {}
       });
     };
-    document.getElementById('linkGuia').addEventListener('click', () => marca('baixou_guia_' + casoAtual, { evento: 'Lead', dados: { content_name: 'Guia grátis ' + casoAtual } }));
+    document.getElementById('linkGuia').addEventListener('click', () => { const g = resp.cor.id + '_' + resp.detalhe.id; marca('baixou_guia_' + g, { evento: 'Lead', dados: { content_name: 'Guia grátis ' + g } }); });
 
     // botão de compra: registra o clique e leva a origem até a Kiwify, com "_b" no src
     document.querySelectorAll('[data-checkout]').forEach(a => {
