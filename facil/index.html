@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b6fb5">
+<meta name="theme-color" content="#dcefFB">
 <title>Piscina Sem Piscineiro · Piscinão</title>
 <meta name="description" content="Treinamento em vídeo para cuidar da sua piscina sozinho. Feito por uma loja de piscinas de Araçatuba-SP.">
 <meta name="robots" content="noindex">
@@ -17,221 +17,181 @@
   try { localStorage.setItem('pcs_funil', 'b'); } catch (e) {}
 </script>
 <style>
-  /* Funil B: uma oferta só, letra grande, como comprar em 3 passos e WhatsApp da loja. Mesmas cores da página principal, sem emojis. */
+  /* Funil B, versão 2 (13/12/2026, noite): tudo dentro de cartões com margem em volta, pouco texto na tela,
+     o resto abre ao tocar. Oferta e guia grátis juntos. Mesmas cores da página principal, sem emojis. */
   :root{
     --tinta:#0b2f4f; --texto:#22394d; --cinza:#4f6679; --linha:#d3e6f4;
-    --piscina:#0077d9; --agua-50:#eaf7fe; --agua-100:#d2eefd;
+    --piscina:#0077d9; --fundo:#dcefFB; --agua-50:#eaf7fe;
     --laranja:#e9600b; --laranja-esc:#c44f05; --verde:#1a9e55; --verde-esc:#137a41;
-    --raio:16px; --sombra:0 1px 2px rgba(7,42,71,.06), 0 14px 34px rgba(7,42,71,.12);
   }
   *{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
-  body{ margin:0; background:#fff; color:var(--texto); font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:19px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; padding-bottom:92px; }
+  body{ margin:0; background:var(--fundo); color:var(--texto); font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:19px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
   img, video{ max-width:100%; display:block; }
   a{ color:inherit; }
   h1, h2, h3{ margin:0; color:var(--tinta); font-weight:800; line-height:1.15; letter-spacing:-.02em; }
-  h1{ font-size:clamp(34px,9vw,50px); }
-  h2{ font-size:clamp(27px,6.5vw,36px); margin-bottom:18px; }
+  h1{ font-size:clamp(29px,8vw,38px); }
+  h2{ font-size:25px; margin-bottom:16px; }
   h3{ font-size:21px; }
-  p{ margin:0 0 14px; }
-  .wrap{ max-width:680px; margin:0 auto; padding:0 20px; }
-  section{ padding:44px 0; }
-  .sobre{ display:block; font-size:15px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--piscina); margin:0 0 10px; }
-  .lead{ font-size:20px; color:var(--cinza); margin:14px 0 0; }
+  p{ margin:0 0 12px; }
 
-  header{ border-bottom:1px solid var(--linha); background:#fff; }
-  header .wrap{ display:flex; align-items:center; justify-content:space-between; min-height:64px; }
-  .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:21px; color:var(--tinta); line-height:1; }
-  .logo small{ display:block; font-size:11px; letter-spacing:.2em; color:var(--piscina); margin-top:3px; }
-  .bola{ width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #8fe4f8, #0077d9 70%); }
-  .cidade{ font-size:15px; color:var(--cinza); text-align:right; line-height:1.3; }
+  .pagina{ max-width:540px; margin:0 auto; padding:0 14px 8px; }
+  .marca{ display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 0 12px; font-weight:800; font-size:16px; color:var(--tinta); line-height:1; text-decoration:none; }
+  .marca small{ display:block; font-size:9px; letter-spacing:.2em; color:var(--piscina); margin-top:2px; }
+  .bola{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #8fe4f8, #0077d9 70%); }
 
-  .topo{ background:linear-gradient(180deg, var(--agua-50), #fff); padding-top:30px; }
-  .video{ margin:24px 0 0; border-radius:var(--raio); overflow:hidden; box-shadow:var(--sombra); background:#cfe9fb; aspect-ratio:16/9; }
+  .cartao{ background:#fff; border-radius:22px; padding:26px 22px; margin:0 0 16px; box-shadow:0 1px 2px rgba(7,42,71,.06), 0 8px 22px rgba(7,42,71,.08); }
+  .centro{ text-align:center; }
+  .sub{ font-size:19px; color:var(--cinza); margin:12px 0 0; }
+
+  .video{ position:relative; margin:20px 0 0; border-radius:16px; overflow:hidden; background:#cfe9fb; aspect-ratio:4/3; }
   .video video{ width:100%; height:100%; object-fit:cover; }
-  .video-obs{ font-size:15px; color:var(--cinza); margin:8px 0 0; text-align:center; }
+  .play{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:0; background:rgba(11,47,79,.18); cursor:pointer; font:800 18px/1.2 'Plus Jakarta Sans',sans-serif; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.45); }
+  .play span{ width:74px; height:74px; border-radius:50%; background:var(--laranja); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.25); }
 
-  .oferta{ margin:26px 0 0; padding:26px 22px; border:2px solid var(--piscina); border-radius:20px; background:#fff; box-shadow:var(--sombra); text-align:center; }
-  .oferta h3{ font-size:22px; }
-  .preco{ font-size:58px; font-weight:800; color:var(--tinta); line-height:1; margin:14px 0 6px; letter-spacing:-.03em; }
-  .preco small{ font-size:26px; vertical-align:top; margin-right:4px; position:relative; top:8px; }
-  .preco-obs{ font-size:18px; color:var(--texto); margin:0 0 18px; }
-  .preco-obs b{ color:var(--tinta); }
-  .btn{ display:flex; width:100%; min-height:62px; align-items:center; justify-content:center; padding:14px 24px; border-radius:14px; border:0;
+  .lista{ list-style:none; margin:0; padding:0; }
+  .lista li{ position:relative; padding:0 0 10px 34px; }
+  .lista li::before{ content:""; position:absolute; left:4px; top:9px; width:16px; height:9px; border-left:4px solid var(--verde); border-bottom:4px solid var(--verde); transform:rotate(-45deg); }
+
+  details.abre{ margin:8px 0 0; border-top:1px solid var(--linha); }
+  details.abre summary{ cursor:pointer; list-style:none; position:relative; padding:14px 38px 0 0; font-weight:800; color:var(--piscina); font-size:18px; }
+  details.abre summary::-webkit-details-marker{ display:none; }
+  details.abre summary::after{ content:"+"; position:absolute; right:6px; top:7px; font-size:28px; }
+  details.abre[open] summary::after{ content:"\2212"; }
+  details.abre .dentro{ padding:14px 0 0; font-size:18px; }
+  .resumo{ margin:6px 0 0; font-weight:700; color:var(--tinta); }
+
+  .oferta{ border:2px solid var(--piscina); }
+  .rotulo{ display:block; font-size:14px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--piscina); }
+  .preco{ font-size:56px; font-weight:800; color:var(--tinta); line-height:1; margin:10px 0 6px; letter-spacing:-.03em; }
+  .preco small{ font-size:24px; vertical-align:top; margin-right:4px; position:relative; top:8px; }
+  .preco-obs{ font-size:18px; margin:0 0 18px; }
+  .btn{ display:flex; width:100%; min-height:62px; align-items:center; justify-content:center; padding:14px 20px; border-radius:14px; border:0;
     background:var(--laranja); color:#fff; text-decoration:none; font:800 21px/1.2 'Plus Jakarta Sans',sans-serif; text-align:center; cursor:pointer;
     box-shadow:0 4px 0 var(--laranja-esc), 0 10px 22px rgba(242,107,15,.25); }
   .btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--laranja-esc); }
-  .btn-zap{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; margin:14px 0 0; padding:12px 20px; border-radius:14px;
-    border:2px solid var(--verde); color:var(--verde-esc); background:#fff; text-decoration:none; font-weight:800; font-size:19px; text-align:center; }
-  .btn-zap svg{ flex:none; }
-  .entrega{ font-size:16px; color:var(--cinza); margin:14px 0 0; }
-
-  .passos{ list-style:none; margin:0; padding:0; counter-reset:p; }
-  .passos li{ position:relative; padding:0 0 22px 64px; }
-  .passos li::before{ counter-increment:p; content:counter(p); position:absolute; left:0; top:0; width:46px; height:46px; border-radius:50%; background:var(--piscina); color:#fff; font-weight:800; font-size:23px; display:flex; align-items:center; justify-content:center; }
-  .passos b{ display:block; color:var(--tinta); font-size:20px; margin-bottom:4px; }
-  .aviso{ background:var(--agua-50); border-left:5px solid var(--piscina); padding:16px 18px; border-radius:10px; font-size:18px; }
-  .aviso p:last-child{ margin:0; }
-
-  .lista{ list-style:none; margin:0; padding:0; }
-  .lista li{ position:relative; padding:0 0 12px 36px; }
-  .lista li::before{ content:""; position:absolute; left:4px; top:9px; width:18px; height:10px; border-left:4px solid var(--verde); border-bottom:4px solid var(--verde); transform:rotate(-45deg); }
-  .resumo{ margin:10px 0 0; font-weight:700; color:var(--tinta); }
-
-  .cinza{ background:var(--agua-50); }
-  .link{ color:var(--piscina); font-weight:700; }
-
-  .gratis{ margin:26px 0 0; padding:22px; border-radius:var(--raio); border:1px dashed #c7a400; background:#fffbea; text-align:center; }
+  .ou{ display:flex; align-items:center; gap:12px; margin:22px 0 16px; color:var(--cinza); font-size:16px; font-weight:700; }
+  .ou::before, .ou::after{ content:""; flex:1; height:1px; background:var(--linha); }
   .gratis h3{ font-size:20px; }
-  .gratis p{ font-size:17px; color:#4a3d0d; margin:8px 0 14px; }
-  .btn-sec{ display:inline-block; padding:12px 22px; border-radius:12px; border:2px solid var(--tinta); color:var(--tinta); text-decoration:none; font-weight:800; font-size:18px; }
+  .gratis p{ font-size:17px; color:var(--cinza); margin:6px 0 14px; }
+  .btn-sec{ display:flex; width:100%; min-height:54px; align-items:center; justify-content:center; padding:12px 20px; border-radius:14px; border:2px solid var(--tinta); color:var(--tinta); background:#fff; text-decoration:none; font-weight:800; font-size:18px; }
 
-  .faq details{ border-bottom:1px solid var(--linha); padding:16px 0; }
-  .faq summary{ cursor:pointer; font-weight:800; color:var(--tinta); font-size:19px; list-style:none; position:relative; padding-right:34px; }
+  .passos{ list-style:none; margin:0 0 18px; padding:0; counter-reset:p; }
+  .passos li{ position:relative; padding:6px 0 14px 54px; min-height:44px; }
+  .passos li::before{ counter-increment:p; content:counter(p); position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:var(--piscina); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .btn-zap{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; padding:12px 18px; border-radius:14px;
+    border:2px solid var(--verde); color:var(--verde-esc); background:#fff; text-decoration:none; font-weight:800; font-size:18px; text-align:center; }
+  .btn-zap svg{ flex:none; }
+
+  .faq details{ border-bottom:1px solid var(--linha); padding:15px 0; }
+  .faq details:last-child{ border-bottom:0; padding-bottom:0; }
+  .faq summary{ cursor:pointer; font-weight:800; color:var(--tinta); font-size:18px; list-style:none; position:relative; padding-right:34px; }
   .faq summary::-webkit-details-marker{ display:none; }
-  .faq summary::after{ content:"+"; position:absolute; right:4px; top:-4px; font-size:28px; color:var(--piscina); }
+  .faq summary::after{ content:"+"; position:absolute; right:4px; top:-5px; font-size:28px; color:var(--piscina); }
   .faq details[open] summary::after{ content:"\2212"; }
-  .faq details p{ margin:10px 0 0; }
+  .faq details p{ margin:10px 0 0; font-size:18px; }
 
-  footer{ background:var(--tinta); color:#cfe2f1; font-size:15px; padding:28px 0; line-height:1.55; }
-  footer a{ color:#fff; }
-
-  .barra{ position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff; border-top:1px solid var(--linha); box-shadow:0 -8px 24px rgba(7,42,71,.12);
-    display:flex; align-items:center; gap:14px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
-  .barra div{ flex:none; line-height:1.15; }
-  .barra b{ display:block; font-size:22px; color:var(--tinta); }
-  .barra span{ font-size:13px; color:var(--cinza); }
-  .barra .btn{ min-height:54px; font-size:19px; padding:10px 14px; }
-
-  @media (min-width:760px){
-    body{ font-size:19.5px; }
-    section{ padding:60px 0; }
-  }
+  .loja-linha{ font-size:17px; color:var(--cinza); margin:0 0 16px; }
+  .loja-linha b{ color:var(--tinta); font-size:19px; }
+  footer{ text-align:center; color:var(--cinza); font-size:14px; line-height:1.5; padding:6px 10px 26px; }
+  footer a{ color:var(--tinta); }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#topo"><span class="bola"></span><span>Piscinão<small>SOLUÇÕES</small></span></a>
-    <span class="cidade">Loja de piscinas<br>Araçatuba-SP</span>
-  </div>
-</header>
+<div class="pagina">
 
-<!-- 1. O que é e quanto custa, logo de cara -->
-<section class="topo" id="topo">
-  <div class="wrap">
-    <span class="sobre">Treinamento em vídeo</span>
-    <h1>Piscina cristalina sem pagar piscineiro.</h1>
-    <p class="lead">Aulas curtas, com desenhos em 3D, que ensinam passo a passo a cuidar da sua piscina sozinho. Feito pela Piscinão Soluções, loja de piscinas de Araçatuba desde 2002.</p>
+<a class="marca" href="#topo" id="topo"><span class="bola"></span><span>Piscinão<small>SOLUÇÕES</small></span></a>
 
-    <div class="video">
-      <!-- trechos das aulas 1.1, 3.1 e 12.2 (os mesmos da página principal) -->
-      <video id="aulasVitrine" autoplay muted loop playsinline preload="metadata" poster="../assets/aulas-claras.jpg" src="../assets/aulas-claras.mp4" aria-label="Trechos das aulas do treinamento"></video>
-    </div>
-    <p class="video-obs">Trechos das aulas. Você assiste pelo celular, quando quiser.</p>
-
-    <div class="oferta" id="oferta">
-      <h3>Treinamento Piscina Sem Piscineiro</h3>
-      <div class="preco"><small>R$</small>97</div>
-      <p class="preco-obs"><b>Pagamento único.</b> Sem mensalidade. Pague no Pix, no cartão ou no boleto.</p>
-      <a class="btn" data-checkout="sem_piscineiro" href="#oferta">Quero o treinamento</a>
-      <a class="btn-zap" data-zap href="#oferta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Dúvida? Fale com a loja no WhatsApp</a>
-      <p class="entrega">O acesso chega no seu e-mail assim que o pagamento é aprovado.</p>
-    </div>
+<!-- 1. Uma frase e o vídeo (parado até a pessoa tocar) -->
+<section class="cartao centro">
+  <h1>Piscina cristalina sem pagar piscineiro.</h1>
+  <p class="sub">Aprenda a cuidar da sua piscina sozinho, com aulas curtas no celular.</p>
+  <div class="video">
+    <!-- trechos das aulas 1.1, 3.1 e 12.2 (os mesmos da página principal); o vídeo não tem som -->
+    <video id="aulasVitrine" muted loop playsinline preload="none" poster="../assets/aulas-claras.jpg" src="../assets/aulas-claras.mp4" aria-label="Trechos das aulas do treinamento"></video>
+    <button class="play" id="tocar" type="button"><span><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M8 5.5v13l11-6.5z"/></svg></span>Ver como são as aulas</button>
   </div>
 </section>
 
-<!-- 2. Como comprar -->
-<section id="como-comprar">
-  <div class="wrap">
-    <span class="sobre">Como comprar</span>
-    <h2>É fácil, são 3 passos.</h2>
-    <ol class="passos">
-      <li><b>Toque no botão laranja "Quero o treinamento".</b>Abre a página de pagamento da Kiwify, a plataforma que entrega o treinamento.</li>
-      <li><b>Preencha seus dados e escolha Pix.</b>Nome, e-mail (ele pede duas vezes, para conferir), CPF e celular. Em forma de pagamento, toque em "Pix". Se preferir, dá para pagar no cartão ou no boleto.</li>
-      <li><b>Toque no botão verde "Pagar agora" e pague no aplicativo do banco.</b>No caminho aparecem 2 guias extras de R$ 17. Eles são opcionais: só marque se quiser. Depois de tocar em "Pagar agora", aparece um código Pix. Copie o código, abra o aplicativo do seu banco, escolha Pix "copia e cola" e confirme. Pronto: o acesso chega no seu e-mail.</li>
-    </ol>
-    <div class="aviso">
-      <p>Travou em algum passo? A loja te ajuda pelo WhatsApp e manda o link de pagamento direto para você.</p>
+<!-- 2. O que aprende: 3 linhas, o resto abre ao tocar -->
+<section class="cartao" id="aprende">
+  <h2>O que você aprende</h2>
+  <ul class="lista">
+    <li>Deixar a água cristalina e manter assim</li>
+    <li>Resolver água verde ou turva</li>
+    <li>A rotina de 15 minutos por semana</li>
+  </ul>
+  <details class="abre" id="aprendeTudo">
+    <summary>Ver tudo o que tem no treinamento</summary>
+    <div class="dentro">
+      <ul class="lista">
+        <li>Como a piscina funciona e cada peça da casa de máquinas</li>
+        <li>Os 3 números da água: pH, alcalinidade e cloro</li>
+        <li>O que comprar: o kit básico e os tipos de cloro</li>
+        <li>Calculadora de doses pelos litros da sua piscina</li>
+        <li>Água verde: o passo a passo de 24 horas</li>
+        <li>Água turva, leitosa, marrom, com cheiro forte ou com espuma</li>
+        <li>Registros, válvula, bomba, retrolavagem e como aspirar</li>
+        <li>Segurança: crianças, animais e produtos</li>
+      </ul>
+      <p class="resumo">13 módulos, 42 aulas. Acesso para sempre.</p>
     </div>
-    <a class="btn-zap" data-zap href="#oferta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Pedir ajuda no WhatsApp</a>
+  </details>
+</section>
+
+<!-- 3. A oferta com o guia grátis junto -->
+<section class="cartao oferta centro" id="oferta">
+  <span class="rotulo">Treinamento completo</span>
+  <div class="preco"><small>R$</small>97</div>
+  <p class="preco-obs">Pagamento único. Sem mensalidade.</p>
+  <a class="btn" data-checkout="sem_piscineiro" href="#oferta">Quero o treinamento</a>
+  <div class="ou">ou</div>
+  <div class="gratis" id="guia-gratis">
+    <h3 id="tituloGuia">Prefere começar grátis?</h3>
+    <p>Baixe o guia rápido da piscina cristalina.</p>
+    <a class="btn-sec" id="linkGuia" href="../guia-gratis-piscina.pdf" download>Baixar o guia grátis</a>
   </div>
 </section>
 
-<!-- 3. O que aprende -->
-<section class="cinza" id="aprende">
-  <div class="wrap">
-    <span class="sobre">O que você aprende</span>
-    <h2>Tudo para cuidar da piscina sozinho.</h2>
-    <ul class="lista">
-      <li>Como a piscina funciona: o caminho da água e cada peça da casa de máquinas</li>
-      <li>Os 3 números da água (pH, alcalinidade e cloro), a ordem certa e como medir</li>
-      <li>O que comprar: o kit básico e os tipos de cloro</li>
-      <li>Calculadora de doses pelos litros da sua piscina</li>
-      <li>Água verde: o passo a passo de 24 horas</li>
-      <li>Água turva, leitosa, marrom, com cheiro forte ou com espuma</li>
-      <li>A casa de máquinas na prática: registros, válvula, bomba, retrolavagem e como aspirar</li>
-      <li>A rotina de 15 minutos por semana</li>
-      <li>Segurança: crianças, animais e produtos</li>
-    </ul>
-    <p class="resumo">13 módulos, 42 aulas. Acesso para sempre.</p>
+<!-- 4. Como comprar, curto -->
+<section class="cartao" id="como-comprar">
+  <h2>Como comprar</h2>
+  <ol class="passos">
+    <li>Toque em "Quero o treinamento".</li>
+    <li>Preencha seus dados e escolha Pix.</li>
+    <li>Toque em "Pagar agora" e pague no app do banco.</li>
+  </ol>
+  <a class="btn-zap" data-zap href="#oferta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Dúvida? Chame a loja no WhatsApp</a>
+</section>
+
+<!-- 5. Dúvidas: o detalhe fica aqui, abre ao tocar -->
+<section class="cartao" id="duvidas">
+  <h2>Dúvidas</h2>
+  <div class="faq">
+    <details><summary>É mensalidade?</summary><p>Não. Você paga uma vez só e o acesso é para sempre.</p></details>
+    <details><summary>Como pago no Pix?</summary><p>Na página de pagamento, preencha nome, e-mail (ele pede duas vezes, para conferir), CPF e celular. Toque em "Pix" e depois no botão verde "Pagar agora". Copie o código que aparece, abra o app do seu banco, escolha Pix "copia e cola" e confirme. Se preferir, dá para pagar no cartão ou no boleto, na mesma página.</p></details>
+    <details><summary>Apareceram guias de R$ 17. Preciso comprar?</summary><p>Não. São extras opcionais: só marque se quiser. Sem eles, você paga só os R$ 97 do treinamento.</p></details>
+    <details><summary>Como recebo o treinamento?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. As aulas são assistidas pelo celular ou pelo computador.</p></details>
+    <details><summary>Serve para a minha piscina?</summary><p>Serve para piscinas de fibra, vinil, alvenaria e montáveis.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Pela lei, quem compra pela internet tem 7 dias para desistir e receber o dinheiro de volta.</p></details>
+    <details><summary>É seguro pagar?</summary><p>O pagamento é feito na Kiwify, a plataforma que entrega o treinamento. A tela de pagamento mostra o nome do vendedor antes de você pagar.</p></details>
+    <details><summary>Quem ensina?</summary><p>A Piscinão Soluções, loja de piscinas na Avenida Saudade, 886, em Araçatuba-SP, desde 2002. O treinamento reúne o que a loja orienta todos os dias no balcão.</p></details>
   </div>
 </section>
 
-<!-- 4. Quem ensina -->
-<section class="loja" id="loja">
-  <div class="wrap">
-    <span class="sobre">Quem ensina</span>
-    <h2>Uma loja de piscinas de verdade.</h2>
-    <p>O Piscinão Soluções é uma loja de piscinas na Avenida Saudade, 886, em Araçatuba-SP, desde 2002. O treinamento reúne o que a loja orienta todos os dias no balcão.</p>
-    <p>Os vídeos em 3D do perfil <a class="link" href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a> já passaram de 500 mil visualizações no Instagram.</p>
-  </div>
-</section>
-
-<!-- 5. A oferta de novo, com a prévia grátis junto -->
-<section class="cinza" id="comprar">
-  <div class="wrap">
-    <div class="oferta">
-      <h3>Treinamento Piscina Sem Piscineiro</h3>
-      <div class="preco"><small>R$</small>97</div>
-      <p class="preco-obs"><b>Pagamento único.</b> Sem mensalidade. Acesso para sempre.</p>
-      <a class="btn" data-checkout="sem_piscineiro" href="#oferta">Quero o treinamento</a>
-      <a class="btn-zap" data-zap href="#oferta"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Dúvida? Fale com a loja no WhatsApp</a>
-    </div>
-    <div class="gratis" id="guia-gratis">
-      <h3 id="tituloGuia">Ainda não decidiu? Veja uma prévia grátis.</h3>
-      <p>O Guia Rápido da Piscina Cristalina traz o básico do treinamento, em 12 páginas ilustradas.</p>
-      <a class="btn-sec" id="linkGuia" href="../guia-gratis-piscina.pdf" download>Baixar a prévia grátis</a>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Dúvidas -->
-<section class="faq-sec">
-  <div class="wrap">
-    <h2>Dúvidas</h2>
-    <div class="faq">
-      <details><summary>É mensalidade?</summary><p>Não. Você paga uma vez só e o acesso é para sempre.</p></details>
-      <details><summary>Como recebo o treinamento?</summary><p>Assim que o pagamento é aprovado, a Kiwify manda o acesso para o seu e-mail. As aulas são assistidas pelo celular ou pelo computador.</p></details>
-      <details><summary>Serve para a minha piscina?</summary><p>Serve para piscinas de fibra, vinil, alvenaria e montáveis. Os produtos indicados são encontrados em qualquer loja de piscinas.</p></details>
-      <details><summary>Não sei pagar com Pix. E agora?</summary><p>Dá para pagar no cartão ou no boleto, na mesma página. Se preferir, chame a loja no WhatsApp que a gente te ajuda.</p></details>
-      <details><summary>É seguro pagar?</summary><p>O pagamento é feito na Kiwify, a plataforma que entrega o treinamento. A tela de pagamento mostra o nome do vendedor antes de você pagar.</p></details>
-    </div>
-  </div>
+<!-- 6. Fecho: a loja e o botão -->
+<section class="cartao centro" id="comprar">
+  <p class="loja-linha"><b>Piscinão Soluções</b><br>Loja de piscinas em Araçatuba-SP, desde 2002.</p>
+  <a class="btn" data-checkout="sem_piscineiro" href="#oferta">Quero o treinamento</a>
 </section>
 
 <footer>
-  <div class="wrap">
-    © Piscinão Soluções · Avenida Saudade, 886 · Araçatuba-SP<br>
-    Dúvidas: <a data-zap href="#oferta">WhatsApp da loja</a> ou Direct do <a href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a><br>
-    As doses indicadas no treinamento são referência. Siga sempre o rótulo dos produtos.
-  </div>
+  Avenida Saudade, 886 · Araçatuba-SP<br>
+  <a data-zap href="#oferta">WhatsApp da loja</a> · <a href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a><br>
+  As doses indicadas no treinamento são referência. Siga sempre o rótulo dos produtos.
 </footer>
 
-<div class="barra" id="barra">
-  <div><b>R$ 97</b><span>pagamento único</span></div>
-  <a class="btn" data-checkout="sem_piscineiro" href="#oferta">Quero o treinamento</a>
 </div>
 
 <script>
@@ -249,16 +209,11 @@
   const zap = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensagemZap);
   document.querySelectorAll('[data-zap]').forEach(a => { a.href = zap; });
   if (new URLSearchParams(location.search).has('cristalina')) {
-    document.getElementById('tituloGuia').textContent = 'Aqui está o seu guia grátis do Método Piscina Cristalina.';
-    document.getElementById('linkGuia').textContent = 'Baixar o guia grátis';
+    document.getElementById('tituloGuia').textContent = 'Seu guia grátis está aqui.';
   }
-  // a barra de baixo some enquanto a oferta está na tela
-  const barra = document.getElementById('barra');
-  if ('IntersectionObserver' in window) {
-    const vistas = new Set();
-    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target)); barra.style.display = vistas.size ? 'none' : ''; });
-    document.querySelectorAll('.oferta').forEach(o => io.observe(o));
-  }
+  // o vídeo fica parado (menos coisa mexendo na tela) e só toca quando a pessoa pede
+  const tocar = document.getElementById('tocar'), aulas = document.getElementById('aulasVitrine');
+  tocar.addEventListener('click', () => { tocar.remove(); aulas.controls = true; aulas.play().catch(() => {}); });
 
   (() => {
     const q = new URLSearchParams(location.search);
@@ -310,7 +265,7 @@
       gtag('js', new Date()); gtag('config', RASTREIO.ga4, { funil: 'b' });
     }
     if (RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) {
-      const f = document.querySelector('footer .wrap');
+      const f = document.querySelector('footer');
       if (f) f.insertAdjacentHTML('beforeend', '<br><small>Esta página usa ferramentas de medição (Microsoft Clarity e Meta) para entender como ela é usada.</small>');
     }
 
@@ -349,12 +304,14 @@
     }, { passive: true });
 
     if ('IntersectionObserver' in window) {
-      const partes = [['como_comprar', 'como-comprar'], ['aprende', 'aprende'], ['loja', 'loja'], ['oferta_final', 'comprar'], ['guia', 'guia-gratis']];
+      const partes = [['aprende', 'aprende'], ['oferta', 'oferta'], ['guia', 'guia-gratis'], ['como_comprar', 'como-comprar'], ['duvidas', 'duvidas'], ['oferta_final', 'comprar']];
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) marca('viu_' + e.target.dataset.parte); }), { rootMargin: '-25% 0px -25% 0px' });
       partes.forEach(([nome, id]) => { const el = document.getElementById(id); if (el) { el.dataset.parte = nome; io.observe(el); } });
     }
 
     document.querySelectorAll('[data-zap]').forEach(a => a.addEventListener('click', () => marca('clicou_whatsapp', { evento: 'Contact', dados: { content_name: 'WhatsApp da loja' } })));
+    tocar.addEventListener('click', () => marca('tocou_video'));
+    document.getElementById('aprendeTudo').addEventListener('toggle', e => { if (e.target.open) marca('abriu_aprende_tudo'); });
     const lg = document.getElementById('linkGuia');
     if (lg) lg.addEventListener('click', () => marca('baixou_guia', { evento: 'Lead', dados: { content_name: 'Guia grátis' } }));
     document.querySelectorAll('.faq details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) marca('abriu_duvida_' + (i + 1)); }));
