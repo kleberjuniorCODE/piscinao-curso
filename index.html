@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-  // Teste A/B (desde 13/12/2026): metade das pessoas vê a página simples (funil B, em /facil/), sorteada na primeira visita.
-  // O sorteio fica guardado no navegador. Para ver uma das duas de propósito: ?funil=a ou ?funil=b no fim do endereço.
+  // Teste dos funis (A/B desde 13/12/2026, C desde 13/12/2026 à noite): cada pessoa é sorteada na primeira visita,
+  // um terço para cada: A fica aqui, B vai para a página simples (/facil/) e C vai para o quiz (/diagnostico/).
+  // O sorteio fica guardado no navegador. Para ver um de propósito: ?funil=a, ?funil=b ou ?funil=c no fim do endereço.
   (function () {
     try {
+      var ok = { a: 1, b: 1, c: 1 };
       var f = new URLSearchParams(location.search).get('funil');
-      if (f !== 'a' && f !== 'b') f = localStorage.getItem('pcs_funil');
-      if (f !== 'a' && f !== 'b') f = Math.random() < 0.5 ? 'a' : 'b';
+      if (!ok[f]) f = localStorage.getItem('pcs_funil');
+      if (!ok[f]) { var r = Math.random(); f = r < 1 / 3 ? 'a' : r < 2 / 3 ? 'b' : 'c'; }
       localStorage.setItem('pcs_funil', f);
-      if (f === 'b') { sessionStorage.setItem('pcs_ref', document.referrer); location.replace('/facil/' + location.search + location.hash); }
+      var destino = f === 'b' ? '/facil/' : f === 'c' ? '/diagnostico/' : '';
+      if (destino) { sessionStorage.setItem('pcs_ref', document.referrer); location.replace(destino + location.search + location.hash); }
     } catch (e) {}
   })();
 </script>
