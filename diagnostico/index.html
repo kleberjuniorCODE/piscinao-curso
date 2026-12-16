@@ -156,6 +156,7 @@
 
 </div>
 
+<script src="/rastreio-config.js"></script>
 <script>
   /* ========= TROQUE AQUI ========= */
   const CONFIG = {
@@ -165,6 +166,8 @@
   };
   /* RASTREIO: use os MESMOS códigos da página principal (index.html). Vazio = desligado. */
   const RASTREIO = { clarity: '', pixelMeta: '', ga4: '' };
+  // Os códigos ficam num arquivo só para as 4 páginas: /rastreio-config.js. Um código colado aqui vale mais que o de lá.
+  Object.entries(window.PCS_RASTREIO || {}).forEach(([k, v]) => { if (v && !RASTREIO[k]) RASTREIO[k] = String(v).trim(); });
   /* =============================== */
 
   /* As respostas e os textos saem das aulas (Módulos 4 a 8, 12 e 13 do treinamento). Nada de dose aqui. */
@@ -386,10 +389,38 @@
     }
 
     // ---- registra um passo (uma vez por visita) ----
+    // ---- jornada (16/12/2026): a etapa mais longe a que a pessoa chegou e quanto da página ela rolou.
+    //      No Clarity viram os filtros "etapa" (ex.: 04_viu_planos) e "rolagem_pct" (000 a 100); no modo teste aparecem no quadro. ----
+    const ETAPAS = [['abriu', 'visitou'], ['respondeu_cor', /^respondeu_cor_/], ['respondeu_detalhe', /^respondeu_detalhe_/], ['respondeu_tipo', /^respondeu_tipo_/], ['viu_resultado', /^resultado_/], ['viu_oferta', 'viu_oferta'], ['clicou_plano', /^clicou_plano_/]];
+    let etapaMax = -1;
+    const etiqueta = (k, v) => { if (window.clarity) clarity('set', k, v); };
+    if (quadro) etiqueta('visita_de_teste', 'sim');   // as visitas abertas com ?teste ficam marcadas, para sair da conta
+    function jornada(nome){
+      const i = ETAPAS.findIndex(([, t]) => typeof t === 'string' ? nome === t : t.test(nome));
+      if (i > etapaMax) {
+        etapaMax = i;
+        const e = String(i + 1).padStart(2, '0') + '_' + ETAPAS[i][0];
+        etiqueta('etapa', e);
+        if (quadro) quadro.linha('> etapa ' + e);
+      }
+    }
+    let rolPct = 0, rolEsperando = false;
+    addEventListener('scroll', () => {
+      if (rolEsperando) return;
+      rolEsperando = true;
+      requestAnimationFrame(() => {
+        rolEsperando = false;
+        const alto = document.documentElement.scrollHeight - innerHeight;
+        const b = alto > 0 ? Math.min(100, Math.floor(scrollY / alto * 10 + 0.02) * 10) : 100;
+        if (b > rolPct) { rolPct = b; etiqueta('rolagem_pct', String(b).padStart(3, '0')); if (quadro) quadro.linha('> rolou ' + b + '%'); }
+      });
+    }, { passive: true });
+
     const feitos = new Set();
     const marca = (nome, meta) => {
       if (feitos.has(nome)) return;
       feitos.add(nome);
+      jornada(nome);
       if (window.clarity) clarity('event', nome);
       if (window.fbq) { fbq('trackCustom', nome); if (meta) fbq('track', meta.evento, meta.dados); }
       if (window.gtag && RASTREIO.ga4) gtag('event', nome);
@@ -397,6 +428,11 @@
     };
     marca('visitou');
     marca('funil_c');
+    // partes do resultado que apareceram na tela (16/12/2026)
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) marca('viu_' + e.target.dataset.parte); }), { rootMargin: '-25% 0px -25% 0px' });
+      [['primeiro_passo', 'primeiro-passo'], ['oferta', 'oferta'], ['guia', 'guia-gratis']].forEach(([nome, id]) => { const el = document.getElementById(id); if (el) { el.dataset.parte = nome; io.observe(el); } });
+    }
 
     let maxRol = 0;
     addEventListener('scroll', () => {

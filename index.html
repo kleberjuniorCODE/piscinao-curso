@@ -673,6 +673,7 @@
   }
 </script>
 
+<script src="/rastreio-config.js"></script>
 <script>
   /* ========= RASTREIO: TROQUE AQUI =========
      Cole os códigos abaixo e cada ferramenta liga sozinha. Vazio = desligada (nada é carregado).
@@ -683,6 +684,8 @@
     pixelMeta: '',   // Pixel da Meta: só os números (Gerenciador de Eventos > Fontes de dados)
     ga4:       ''    // Google Analytics 4: G-XXXXXXXXXX (opcional)
   };
+  // Os códigos ficam num arquivo só para as 4 páginas: /rastreio-config.js. Um código colado aqui vale mais que o de lá.
+  Object.entries(window.PCS_RASTREIO || {}).forEach(([k, v]) => { if (v && !RASTREIO[k]) RASTREIO[k] = String(v).trim(); });
   /* ======================================== */
 
   (() => {
@@ -753,10 +756,38 @@
     }
 
     // ---- registra um passo (uma vez por visita) ----
+    // ---- jornada (16/12/2026): a etapa mais longe a que a pessoa chegou e quanto da página ela rolou.
+    //      No Clarity viram os filtros "etapa" (ex.: 04_viu_planos) e "rolagem_pct" (000 a 100); no modo teste aparecem no quadro. ----
+    const ETAPAS = [['abriu', 'visitou'], ['ficou_15s', 'ficou_15s'], ['viu_aulas', 'viu_aulas'], ['viu_planos', 'viu_planos'], ['abriu_modulos', /^abriu_modulos_/], ['clicou_plano', /^clicou_plano_/]];
+    let etapaMax = -1;
+    const etiqueta = (k, v) => { if (window.clarity) clarity('set', k, v); };
+    if (quadro) etiqueta('visita_de_teste', 'sim');   // as visitas abertas com ?teste ficam marcadas, para sair da conta
+    function jornada(nome){
+      const i = ETAPAS.findIndex(([, t]) => typeof t === 'string' ? nome === t : t.test(nome));
+      if (i > etapaMax) {
+        etapaMax = i;
+        const e = String(i + 1).padStart(2, '0') + '_' + ETAPAS[i][0];
+        etiqueta('etapa', e);
+        if (quadro) quadro.linha('> etapa ' + e);
+      }
+    }
+    let rolPct = 0, rolEsperando = false;
+    addEventListener('scroll', () => {
+      if (rolEsperando) return;
+      rolEsperando = true;
+      requestAnimationFrame(() => {
+        rolEsperando = false;
+        const alto = document.documentElement.scrollHeight - innerHeight;
+        const b = alto > 0 ? Math.min(100, Math.floor(scrollY / alto * 10 + 0.02) * 10) : 100;
+        if (b > rolPct) { rolPct = b; etiqueta('rolagem_pct', String(b).padStart(3, '0')); if (quadro) quadro.linha('> rolou ' + b + '%'); }
+      });
+    }, { passive: true });
+
     const feitos = new Set();
     const marca = (nome, meta) => {
       if (feitos.has(nome)) return;
       feitos.add(nome);
+      jornada(nome);
       if (window.clarity) clarity('event', nome);
       if (window.fbq) { fbq('trackCustom', nome); if (meta) fbq('track', meta.evento, meta.dados); }
       if (window.gtag && RASTREIO.ga4) gtag('event', nome);
