@@ -1,6 +1,6 @@
 /* Códigos de medição do site metodo.piscinao.com (16/12/2026).
-   É o ÚNICO lugar para colar os códigos: vale para as 4 páginas
-   (A: a página principal, B: /facil/, C: /diagnostico/ e as aulas grátis: /aulas/).
+   É o ÚNICO lugar para colar os códigos: vale para as 5 páginas
+   (A: a página principal, B: /facil/, C: /diagnostico/, as aulas grátis: /aulas/ e a VSL: /assista/).
    Vazio = desligado: nada é carregado e a página fica igual.
    Esses códigos não são senha: eles aparecem no código de qualquer site que usa as ferramentas. */
 window.PCS_RASTREIO = {

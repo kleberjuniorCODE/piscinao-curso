@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#dcefFB">
+<meta name="theme-color" content="#ffffff">
 <title>Aulas grátis · Piscina Sem Piscineiro</title>
 <meta name="description" content="Assista grátis a 2 aulas do treinamento Piscina Sem Piscineiro, de uma loja de piscinas de Araçatuba-SP.">
 <meta name="robots" content="noindex">
@@ -14,12 +14,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Funil das aulas grátis (16/12/2026): a pessoa assiste a 2 aulas do treinamento (1.1 e 2.2),
-     cada uma termina com o gancho da próxima, e a aula 3 aparece trancada com o preço de R$ 67.
-     Mesmo visual dos funis B e C: cartões com margem, pouco texto, botões grandes. Sem emojis. */
+  /* Funil das aulas grátis (16/12/2026): a pessoa assiste a 2 aulas do treinamento (1.1 e 2.2). A aula começa sozinha
+     (com som quando o celular deixa; senão sem som, com "toque para ouvir"). Não aparece o tempo da aula: a barra
+     anda rápido no começo e devagar no fim. No fim da aula 1, o botão leva à aula 2; no fim da aula 2, aparece a aula 3
+     trancada com a oferta de R$ 67. Visual de piscina igual ao da página principal (logo da loja com a boia, água
+     com azulejos e onda). Sem emojis e sem WhatsApp. */
   :root{
-    --tinta:#0b2f4f; --texto:#22394d; --cinza:#4f6679; --linha:#d3e6f4;
-    --piscina:#0077d9; --fundo:#dcefFB; --agua-50:#eaf7fe;
+    --marinho:#072a47; --tinta:#0b2f4f; --texto:#22394d; --cinza:#4f6679; --linha:#d3e6f4;
+    --amarelo:#ffd84a; --piscina:#0077d9; --fundo:#dcefFB; --agua-50:#eaf7fe;
     --laranja:#e9600b; --laranja-esc:#c44f05; --verde:#1a9e55; --verde-esc:#137a41;
   }
   *{ box-sizing:border-box; }
@@ -28,57 +30,81 @@
   img{ max-width:100%; display:block; }
   a{ color:inherit; }
   h1, h2, h3{ margin:0; color:var(--tinta); font-weight:800; line-height:1.15; letter-spacing:-.02em; }
-  h1{ font-size:clamp(26px,7vw,32px); }
   h2{ font-size:24px; margin-bottom:10px; }
   p{ margin:0 0 12px; }
   button{ font:inherit; }
-
-  .pagina{ max-width:540px; margin:0 auto; padding:0 14px 8px; }
-  .marca{ display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 0 12px; font-weight:800; font-size:16px; color:var(--tinta); line-height:1; text-decoration:none; }
-  .marca small{ display:block; font-size:9px; letter-spacing:.2em; color:var(--piscina); margin-top:2px; }
-  .bola{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #8fe4f8, #0077d9 70%); }
-  .cartao{ background:#fff; border-radius:22px; padding:22px 18px; margin:0 0 16px; box-shadow:0 1px 2px rgba(7,42,71,.06), 0 8px 22px rgba(7,42,71,.08); }
+  .wrap{ max-width:540px; margin:0 auto; padding:0 14px; }
   .centro{ text-align:center; }
-  .rotulo{ display:block; font-size:14px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--piscina); margin:0 0 8px; }
-  .rotulo.tranca{ color:var(--laranja-esc); }
-  .duracao{ font-size:16px; color:var(--cinza); font-weight:700; margin:6px 0 14px; }
 
-  /* player */
-  .tela-video{ position:relative; border-radius:14px; overflow:hidden; background:#06233b; aspect-ratio:16/9; }
+  /* cabeçalho: o logo da loja (boia + PISCINÃO) e a borda de pedra da piscina */
+  .topo{ background:#fff; }
+  .topo a{ display:flex; justify-content:center; padding:12px 0 11px; }
+  .topo img{ height:32px; width:auto; }
+  .borda{ height:12px; background:repeating-linear-gradient(90deg,#f1ebdf 0 46px,#ddd4c3 46px 48px); box-shadow:inset 0 -3px 0 rgba(7,42,71,.1); }
+
+  /* água azul com azulejos e onda */
+  .agua{ position:relative; overflow:hidden; isolation:isolate; color:#fff; padding:20px 0 64px;
+    background:linear-gradient(180deg,#0a7bce 0%,#0a74c6 55%,#0a6cbd 100%); }
+  .agua::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px); background-size:40px 40px; }
+  .agua::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(120% 60% at 50% -10%, rgba(143,228,248,.35), transparent 60%); }
+  .onda{ position:absolute; left:0; bottom:-1px; width:100%; height:46px; z-index:1; }
+  .selo{ display:table; margin:0 auto 12px; background:var(--amarelo); color:var(--marinho); padding:6px 14px; border-radius:99px; font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+  .selo.tranca{ background:#fff; color:var(--laranja-esc); }
+  .agua h1{ color:#fff; text-align:center; font-size:clamp(26px,7vw,32px); margin:0 0 16px; }
+
+  /* player 16:9 com moldura branca */
+  .tela-video{ position:relative; border-radius:16px; overflow:hidden; background:#06233b; aspect-ratio:16/9; border:4px solid #fff; box-shadow:0 20px 44px rgba(3,30,60,.35);
+    -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
   .tela-video video, .tela-video .poster{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#06233b; }
+  .tela-video [hidden]{ display:none !important; }
+  .som{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border:0; background:rgba(6,35,59,.18); cursor:pointer; color:#fff; padding:8px; }
+  .som-caixa{ display:flex; align-items:center; gap:10px; padding:12px 18px; border-radius:16px; background:var(--laranja);
+    box-shadow:0 4px 0 var(--laranja-esc), 0 12px 28px rgba(0,0,0,.35); font-weight:800; font-size:18px; line-height:1.2; text-align:left; animation:chama 1.8s ease-in-out infinite; }
+  .som-caixa small{ display:block; font-size:15px; font-weight:700; }
+  @keyframes chama{ 50%{ transform:scale(1.05); } }
   .tocar{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:0; background:rgba(6,35,59,.28); color:#fff; cursor:pointer; font-weight:800; font-size:18px; text-shadow:0 1px 3px rgba(0,0,0,.5); }
   .tocar i{ display:flex; align-items:center; justify-content:center; width:78px; height:78px; border-radius:50%; background:var(--laranja); box-shadow:0 4px 0 var(--laranja-esc), 0 8px 20px rgba(0,0,0,.3); }
-  .tocar[hidden], .acabou[hidden], .trancado[hidden]{ display:none; }
   .acabou{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:12px; background:rgba(6,35,59,.88); color:#fff; text-align:center; }
   .acabou b{ display:flex; align-items:center; gap:8px; font-size:19px; }
   .acabou .btn{ width:auto; min-height:54px; font-size:19px; padding:10px 22px; }
   .trancado{ position:absolute; inset:0; isolation:isolate; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:rgba(6,35,59,.62); color:#fff; text-align:center; font-weight:800; font-size:17px; padding:12px; }
   .trancado .poster{ filter:blur(6px) brightness(.8); transform:scale(1.08); z-index:-1; }
-  .cadeado{ display:flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:50%; background:#fff; color:var(--tinta); }
+  .trancado .btn{ width:auto; min-height:48px; font-size:17px; padding:8px 18px; margin-top:4px; }
+  .cadeado{ display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; background:#fff; color:var(--tinta); }
+  /* a barra de progresso: rápida no começo, devagar no fim; não dá para arrastar e não mostra o tempo */
+  .barra-video{ position:absolute; left:0; right:0; bottom:0; height:7px; background:rgba(255,255,255,.3); pointer-events:none; }
+  .barra-video i{ display:block; height:100%; width:100%; background:var(--laranja); transform:scaleX(0); transform-origin:left center; }
+
+  main{ padding-top:8px; }
+  .cartao{ background:#fff; border-radius:22px; padding:22px 18px; margin:0 0 16px; box-shadow:0 1px 2px rgba(7,42,71,.06), 0 8px 22px rgba(7,42,71,.08); }
+  .cartao[hidden]{ display:none; }
+  .rotulo{ display:block; font-size:14px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--piscina); margin:0 0 8px; }
 
   /* gancho da próxima aula */
   .proxima{ border:2px solid var(--piscina); }
   .proxima h2{ margin:0 0 8px; }
-  .proxima p{ color:var(--texto); }
 
-  /* oferta */
-  .oferta{ border:2px solid var(--laranja); }
-  .de{ font-size:18px; color:var(--cinza); margin:6px 0 0; }
+  /* oferta, enxuta: a caixa, o preço e um botão */
+  .oferta{ border:2px solid var(--laranja); padding-top:18px; }
+  .oferta .caixa{ width:150px; height:auto; margin:0 auto 10px; filter:drop-shadow(0 10px 16px rgba(7,42,71,.28)); }
+  .oferta h2{ margin:0 0 4px; }
+  .de{ font-size:18px; color:var(--cinza); margin:8px 0 0; }
   .de s{ font-weight:700; }
-  .preco{ font-size:56px; font-weight:800; color:var(--tinta); line-height:1; margin:6px 0 6px; letter-spacing:-.03em; }
-  .preco small{ font-size:24px; vertical-align:top; margin-right:4px; position:relative; top:8px; }
-  .preco-obs{ font-size:17px; color:var(--cinza); margin:0 0 18px; }
-  .leva{ list-style:none; padding:0; margin:14px 0 18px; text-align:left; }
-  .leva li{ position:relative; padding-left:30px; margin:0 0 8px; font-size:18px; }
-  .leva li::before{ content:""; position:absolute; left:4px; top:7px; width:12px; height:7px; border-left:3px solid var(--verde); border-bottom:3px solid var(--verde); transform:rotate(-45deg); }
-  .calma{ font-size:16px; color:var(--cinza); margin:16px 0 0; }
+  .preco{ font-size:60px; font-weight:800; color:var(--tinta); line-height:1; margin:4px 0 6px; letter-spacing:-.03em; }
+  .preco small{ font-size:24px; vertical-align:top; margin-right:4px; position:relative; top:9px; }
+  .preco-obs{ font-size:17px; color:var(--cinza); margin:0 0 16px; }
+  .fichas{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; list-style:none; padding:0; margin:0 0 16px; }
+  .fichas li{ background:var(--agua-50); color:var(--tinta); border:1px solid var(--linha); border-radius:99px; padding:5px 10px; font-size:14px; font-weight:800; white-space:nowrap; }
+  .calma{ font-size:15px; color:var(--cinza); margin:14px 0 0; }
   .btn{ display:flex; width:100%; min-height:62px; align-items:center; justify-content:center; gap:10px; padding:14px 20px; border-radius:14px; border:0;
     background:var(--laranja); color:#fff; text-decoration:none; font:800 21px/1.2 'Plus Jakarta Sans',sans-serif; text-align:center; cursor:pointer;
     box-shadow:0 4px 0 var(--laranja-esc), 0 10px 22px rgba(242,107,15,.25); }
   .btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--laranja-esc); }
   .btn.azul{ background:var(--piscina); box-shadow:0 4px 0 #005aa6, 0 10px 22px rgba(0,119,217,.22); }
 
-  /* lista das aulas */
+  /* lista das aulas (sem o tempo de cada uma) */
   .prog{ display:flex; align-items:center; gap:12px; font-size:16px; font-weight:700; color:var(--cinza); margin:0 0 14px; }
   .barra{ flex:1; height:10px; border-radius:99px; background:var(--agua-50); overflow:hidden; }
   .barra i{ display:block; height:100%; width:0; background:var(--verde); border-radius:99px; transition:width .35s; }
@@ -89,43 +115,50 @@
   .aula.vista .num{ background:var(--verde); color:#fff; }
   .aula.fechada .num{ background:#eef2f5; color:var(--cinza); }
   .aula .txt{ flex:1; font-weight:800; font-size:17px; line-height:1.25; }
-  .aula .txt small{ display:block; font-weight:600; font-size:14px; color:var(--cinza); margin-top:2px; }
-  .aula .selo{ flex:none; font-size:13px; font-weight:800; color:var(--verde-esc); background:#eaf8f0; border-radius:99px; padding:3px 9px; }
-  .aula.fechada .selo{ color:var(--cinza); background:none; padding:0; }
+  .aula .selo-aula{ flex:none; font-size:13px; font-weight:800; color:var(--verde-esc); background:#eaf8f0; border-radius:99px; padding:3px 9px; }
+  .aula.fechada .selo-aula{ color:var(--cinza); background:none; padding:0; }
   .mais{ font-size:16px; color:var(--cinza); margin:10px 2px 0; }
 
-  .btn-zap{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:56px; padding:12px 18px; border-radius:14px;
-    border:2px solid var(--verde); color:var(--verde-esc); background:#fff; text-decoration:none; font-weight:800; font-size:18px; text-align:center; }
-  .btn-zap svg{ flex:none; }
   footer{ text-align:center; color:var(--cinza); font-size:14px; line-height:1.5; padding:6px 10px 26px; }
   footer a{ color:var(--tinta); }
+  @media (prefers-reduced-motion:reduce){ .som-caixa{ animation:none; } }
 </style>
 </head>
 <body>
 
-<div class="pagina">
-
-<a class="marca" href="./"><span class="bola"></span><span>Piscinão<small>SOLUÇÕES</small></span></a>
+<header class="topo" id="topo">
+  <a href="./" aria-label="Piscinão"><img src="/assets/logo-piscinao.svg" alt="Piscinão" width="128" height="32"></a>
+</header>
+<div class="borda" aria-hidden="true"></div>
 
 <!-- A aula que está aberta (o conteúdo é montado pelo script) -->
-<section class="cartao" id="aula">
-  <span class="rotulo" id="aulaRotulo">Aula grátis 1 de 2</span>
-  <h1 id="aulaTitulo">O caminho da água</h1>
-  <p class="duracao" id="aulaDuracao">2 minutos</p>
-  <div class="tela-video" id="tela">
-    <video id="video" playsinline preload="metadata" poster="video/aula-1.jpg"></video>
-    <button class="tocar" id="tocar" type="button" aria-label="Tocar a aula"><i><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></i>Tocar a aula</button>
-    <div class="acabou" id="acabou" hidden>
-      <b><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#5be39a" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span id="acabouTxt">Aula 1 concluída</span></b>
-      <button class="btn" id="acabouBtn" type="button">Próxima aula</button>
-    </div>
-    <div class="trancado" id="trancado" hidden>
-      <img class="poster" src="video/aula-3.jpg" alt="">
-      <span class="cadeado"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14z"/></svg></span>
-      Esta aula faz parte do treinamento completo
+<section class="agua" id="aula">
+  <div class="wrap">
+    <span class="selo" id="aulaRotulo">Aula grátis 1 de 2</span>
+    <h1 id="aulaTitulo">O caminho da água</h1>
+    <div class="tela-video" id="tela">
+      <video id="video" playsinline preload="auto" poster="video/aula-1.jpg" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+      <button class="som" id="som" type="button" hidden aria-label="Ligar o som da aula">
+        <span class="som-caixa"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#fff" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg><span>Sua aula já começou<small>Toque para ouvir</small></span></span>
+      </button>
+      <button class="tocar" id="tocar" type="button" hidden aria-label="Tocar a aula"><i><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></i><span id="tocarTxt">Tocar a aula</span></button>
+      <div class="acabou" id="acabou" hidden>
+        <b><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#5be39a" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span id="acabouTxt">Aula 1 concluída</span></b>
+        <button class="btn" id="acabouBtn" type="button">Assistir a aula 2</button>
+      </div>
+      <div class="trancado" id="trancado" hidden>
+        <img class="poster" src="video/aula-3.jpg" alt="">
+        <span class="cadeado"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14z"/></svg></span>
+        Esta aula faz parte do treinamento completo
+        <a class="btn" id="liberar" href="#oferta">Liberar a aula 3</a>
+      </div>
+      <div class="barra-video" id="barraVideo" hidden><i></i></div>
     </div>
   </div>
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C240,62 480,8 720,30 C960,52 1200,14 1440,32 L1440,70 L0,70 Z" fill="#dcefFB" opacity=".45"/><path d="M0,46 C260,22 500,66 740,44 C980,22 1220,60 1440,42 L1440,70 L0,70 Z" fill="#dcefFB"/></svg>
 </section>
+
+<main class="wrap">
 
 <!-- Gancho da próxima aula (aulas 1 e 2) -->
 <section class="cartao proxima" id="proxima">
@@ -137,21 +170,18 @@
 
 <!-- Oferta (aparece na aula trancada) -->
 <section class="cartao oferta centro" id="oferta" hidden>
-  <h2>Continue o treinamento de onde parou</h2>
-  <p style="color:var(--cinza)">Você viu o começo. As outras 40 aulas mostram, passo a passo, como deixar a água azul e cuidar da piscina sozinho.</p>
-  <span class="rotulo" style="margin:16px 0 0">Treinamento Piscina Sem Piscineiro</span>
-  <p class="de">Preço normal: <s>R$ 97</s></p>
+  <img class="caixa" src="../assets/caixa-treinamento.webp" alt="Treinamento Piscina Sem Piscineiro" width="150" height="195" loading="lazy">
+  <h2>Libere todas as aulas</h2>
+  <p class="de">De <s>R$ 97</s> por</p>
   <div class="preco"><small>R$</small>67</div>
-  <p class="preco-obs">Preço para quem assistiu às aulas grátis.<br>Pagamento único. Sem mensalidade.</p>
-  <ul class="leva">
-    <li>42 aulas em vídeo, com desenhos em 3D</li>
-    <li>Água verde, turva, leitosa e marrom</li>
-    <li>A casa de máquinas, peça por peça</li>
-    <li>A rotina de 15 minutos por semana</li>
-    <li>Acesso para sempre, no celular</li>
+  <p class="preco-obs">Preço para quem assistiu às aulas.<br>Pagamento único.</p>
+  <ul class="fichas">
+    <li>42 aulas</li>
+    <li>No celular</li>
+    <li>Para sempre</li>
   </ul>
-  <a class="btn" data-checkout="aulas67" href="#oferta">Liberar todas as aulas por R$ 67</a>
-  <p class="calma">Sem pressa: as 2 aulas grátis continuam aqui.<br>Pela lei, você tem 7 dias para desistir e pedir o dinheiro de volta.</p>
+  <a class="btn" data-checkout="aulas67" data-lugar="oferta" href="#oferta">Quero o treinamento completo</a>
+  <p class="calma">Você tem 7 dias para desistir e pedir o dinheiro de volta.</p>
 </section>
 
 <!-- Lista das aulas -->
@@ -159,42 +189,41 @@
   <h2>Aulas do treinamento</h2>
   <div class="prog"><span id="progTxt">0 de 42 aulas</span><div class="barra"><i id="progBarra"></i></div></div>
   <ul class="aulas" id="aulas"></ul>
-  <p class="mais">E mais 36 aulas: água turva, leitosa e marrom, a casa de máquinas e a rotina de 15 minutos por semana.</p>
+  <p class="mais">E mais 36 aulas no treinamento completo.</p>
 </section>
 
-<section class="cartao">
-  <a class="btn-zap" data-zap href="#lista"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>Dúvida? Chame a loja no WhatsApp</a>
+<!-- No fim da página: o mesmo botão da oferta -->
+<section class="cartao centro">
+  <a class="btn" data-checkout="aulas67" data-lugar="embaixo" href="#oferta">Quero o treinamento completo</a>
 </section>
+
+</main>
 
 <footer>
   Piscinão Soluções · Avenida Saudade, 886 · Araçatuba-SP, desde 2002<br>
-  <a data-zap href="#lista">WhatsApp da loja</a> · <a href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a><br>
+  <a href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a><br>
   As doses indicadas no treinamento são referência. Siga sempre o rótulo dos produtos.
 </footer>
-
-</div>
 
 <script src="/rastreio-config.js"></script>
 <script>
   /* ========= TROQUE AQUI ========= */
   const CONFIG = {
     // Oferta de R$ 67 do Piscina Sem Piscineiro, criada na Kiwify só para este funil. Vazio = botão não leva a lugar nenhum.
-    checkout: { aulas67: 'https://pay.kiwify.com.br/69ov2Yp' },   // oferta "Quem assistiu às aulas" (R$ 67), criada em 16/12/2026; dá o mesmo acesso do Sem Piscineiro
-    whatsapp: '5518981263547',                                           // WhatsApp da loja (o mesmo da bio)
-    mensagemZap: 'Olá! Assisti às aulas grátis do treinamento no site e tenho uma dúvida.'
+    checkout: { aulas67: 'https://pay.kiwify.com.br/69ov2Yp' }   // oferta "Quem assistiu às aulas" (R$ 67), criada em 16/12/2026; dá o mesmo acesso do Sem Piscineiro
   };
   /* RASTREIO: use os MESMOS códigos da página principal (index.html). Vazio = desligado. */
   const RASTREIO = { clarity: '', pixelMeta: '', ga4: '' };
-  // Os códigos ficam num arquivo só para as 4 páginas: /rastreio-config.js. Um código colado aqui vale mais que o de lá.
+  // Os códigos ficam num arquivo só para todas as páginas: /rastreio-config.js. Um código colado aqui vale mais que o de lá.
   Object.entries(window.PCS_RASTREIO || {}).forEach(([k, v]) => { if (v && !RASTREIO[k]) RASTREIO[k] = String(v).trim(); });
   /* =============================== */
 
   // As 2 aulas grátis são as aulas 1.1 e 2.2 do treinamento. A 1.1 foi cortada antes do cartão "Próxima aula" dela
   // (que anunciava a 1.2); a 2.2 termina anunciando a 2.3, que aqui é a aula 3, trancada.
   const AULAS = [
-    { n: 1, titulo: 'O caminho da água', dur: '2 minutos', video: 'video/aula-1.mp4', poster: 'video/aula-1.jpg', gratis: true,
+    { n: 1, titulo: 'O caminho da água', video: 'video/aula-1.mp4', poster: 'video/aula-1.jpg', gratis: true,
       prox: { titulo: 'Alcalinidade, pH e cloro', texto: 'Os 3 números que decidem se a água fica azul ou verde. Sem eles no lugar, o cloro perde a força e vira dinheiro jogado fora.', botao: 'Assistir a aula 2' } },
-    { n: 2, titulo: 'Alcalinidade, pH e cloro', dur: '2 minutos', video: 'video/aula-2.mp4', poster: 'video/aula-2.jpg', gratis: true,
+    { n: 2, titulo: 'Alcalinidade, pH e cloro', video: 'video/aula-2.mp4', poster: 'video/aula-2.jpg', gratis: true,
       prox: { titulo: 'Em que ordem corrigir a água', texto: 'O erro mais comum é começar pelo cloro. Na aula 3 você vê a ordem certa, que faz o produto render e deixa a água azul de verdade.', botao: 'Ver a aula 3' } },
     { n: 3, titulo: 'Em que ordem corrigir a água' },
     { n: 4, titulo: 'Como medir a água com fita e estojo' },
@@ -204,12 +233,61 @@
   const TOTAL = 42;
 
   const $ = id => document.getElementById(id);
-  const video = $('video');
+  const video = $('video'), tela = $('tela'), barraVideo = $('barraVideo');
   const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const vistas = ler('pcs_aulas_vistas') || {};
   let atual = AULAS[0];
   let aoEvento = () => {};
+
+  // ---- a barra: anda rápido no começo e devagar no fim ----
+  const BARRA = p => { const k = .002, a = .35; p = Math.max(0, Math.min(1, p)); return (Math.pow(p + k, a) - Math.pow(k, a)) / (Math.pow(1 + k, a) - Math.pow(k, a)); };
+  const pinta = () => { barraVideo.firstElementChild.style.transform = 'scaleX(' + (video.duration ? (video.ended ? 1 : BARRA(video.currentTime / video.duration)) : 0).toFixed(4) + ')'; };
+  (function laco(){ if (!video.paused) pinta(); requestAnimationFrame(laco); })();
+
+  // ---- o player ----
+  // estados: inicio, tentando, mudo (começou sozinha sem som), parado (o celular não deixou começar), tocando, pausado, fim, trancada
+  let estado = 'inicio';
+  const capas = ['som', 'tocar', 'acabou', 'trancado'];
+  const mostra = q => capas.forEach(id => { $(id).hidden = id !== q; });
+  const mudo = sim => { video.muted = sim; if (sim) video.setAttribute('muted', ''); else video.removeAttribute('muted'); };
+  let visivel = true;
+
+  function comecaSozinha(){
+    if (estado !== 'inicio' || !atual.gratis) return;
+    estado = 'tentando';
+    const n = atual.n;
+    mudo(false);   // quem veio da VSL tocando no botão costuma poder ouvir direto
+    video.play().then(() => { if (atual.n !== n) return; estado = 'tocando'; mostra(null); barraVideo.hidden = false; aoEvento('tocou_aula_' + n); })
+      .catch(() => {
+        if (atual.n !== n) return;
+        mudo(true);
+        video.play().then(() => { if (atual.n !== n) return; estado = 'mudo'; mostra('som'); barraVideo.hidden = false; aoEvento('aula_' + n + '_comecou_sem_som'); if (!visivel) video.pause(); })
+          .catch(() => { if (atual.n !== n) return; estado = 'parado'; mostra('tocar'); });
+      });
+  }
+  function ligaSom(desde){
+    mudo(false);
+    if (typeof desde === 'number') { try { video.currentTime = desde; } catch (e) {} }
+    estado = 'tocando'; mostra(null); barraVideo.hidden = false; pinta();
+    video.play().catch(() => { estado = 'parado'; mostra('tocar'); });
+    aoEvento('tocou_aula_' + atual.n);
+  }
+  $('som').addEventListener('click', () => ligaSom(0));        // recomeça a aula, agora com som
+  $('tocar').addEventListener('click', () => { if (estado === 'pausado') { estado = 'tocando'; mostra(null); video.play().catch(() => {}); } else ligaSom(); });
+  tela.addEventListener('click', e => { if (e.target === video && estado === 'tocando') video.pause(); });
+  tela.addEventListener('contextmenu', e => e.preventDefault());
+  video.addEventListener('pause', () => {
+    if (estado === 'tocando' && !video.ended) { estado = 'pausado'; $('tocarTxt').textContent = 'Continuar a aula'; mostra('tocar'); }
+  });
+  video.addEventListener('play', () => { if (estado === 'pausado' || estado === 'parado') { estado = 'tocando'; mostra(null); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      visivel = es[0].isIntersecting;
+      if (visivel && estado === 'inicio') comecaSozinha();
+      else if (estado === 'mudo') { if (visivel) video.play().catch(() => {}); else video.pause(); }
+    }, { threshold: .5 }).observe(tela);
+  }
 
   function lista(){
     const ul = $('aulas'); ul.innerHTML = '';
@@ -220,8 +298,8 @@
       b.className = 'aula' + (a === atual ? ' atual' : '') + (vistas[a.n] ? ' vista' : '') + (a.gratis ? '' : ' fechada');
       const num = vistas[a.n] ? '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' : a.n;
       const selo = a.gratis ? 'Grátis' : '<svg viewBox="0 0 24 24" width="20" height="20" aria-label="Trancada"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>';
-      b.innerHTML = '<span class="num">' + num + '</span><span class="txt">' + a.titulo + (a.dur ? '<small>' + a.dur + '</small>' : '') + '</span><span class="selo">' + selo + '</span>';
-      b.addEventListener('click', () => { abre(a, false); $('aula').scrollIntoView({ behavior: 'smooth' }); });
+      b.innerHTML = '<span class="num">' + num + '</span><span class="txt">' + a.titulo + '</span><span class="selo-aula">' + selo + '</span>';
+      b.addEventListener('click', () => { abre(a, true); $('aula').scrollIntoView({ behavior: 'smooth' }); });
       li.appendChild(b); ul.appendChild(li);
     });
     const n = Object.keys(vistas).length;
@@ -229,46 +307,46 @@
     $('progBarra').style.width = Math.max(n / TOTAL * 100, n ? 3 : 0) + '%';
   }
 
+  // abre uma aula; com "tocar" (veio de um toque da pessoa) a aula já começa com som
   function abre(a, tocar){
     atual = a;
-    $('acabou').hidden = true;
     if (a.gratis){
       $('aulaRotulo').textContent = 'Aula grátis ' + a.n + ' de 2';
       $('aulaRotulo').classList.remove('tranca');
       $('aulaTitulo').textContent = a.titulo;
-      $('aulaDuracao').textContent = a.dur; $('aulaDuracao').hidden = false;
-      $('trancado').hidden = true;
       video.hidden = false;
       if (video.getAttribute('src') !== a.video){ video.poster = a.poster; video.src = a.video; video.load(); }
-      $('tocar').hidden = false; video.controls = false;
+      else { try { video.currentTime = 0; } catch (e) {} }
+      pinta(); barraVideo.hidden = true;
+      $('tocarTxt').textContent = 'Tocar a aula';
       $('proxima').hidden = false; $('oferta').hidden = true;
       $('proxTitulo').textContent = a.prox.titulo;
       $('proxTexto').textContent = a.prox.texto;
       $('proxBtn').textContent = a.prox.botao;
       $('acabouTxt').textContent = 'Aula ' + a.n + ' concluída';
       $('acabouBtn').textContent = a.prox.botao;
-      if (tocar) video.play().catch(() => {});
+      if (tocar) ligaSom(0);
+      else { estado = 'inicio'; mostra(null); if (visivel || !('IntersectionObserver' in window)) comecaSozinha(); }
     } else {
-      video.pause();
+      video.pause(); estado = 'trancada';
       $('aulaRotulo').textContent = 'Aula ' + a.n + ' · treinamento completo';
       $('aulaRotulo').classList.add('tranca');
       $('aulaTitulo').textContent = a.titulo;
-      $('aulaDuracao').hidden = true;
-      $('tocar').hidden = true; video.hidden = true;
-      $('trancado').hidden = false;
+      video.hidden = true; barraVideo.hidden = true;
+      mostra('trancado');
+      $('liberar').textContent = 'Liberar a aula ' + a.n;
       $('proxima').hidden = true; $('oferta').hidden = false;
     }
-    history.replaceState(null, '', '#aula-' + a.n);
+    history.replaceState(null, '', location.search + '#aula-' + a.n);
     lista();
     aoEvento('abriu_aula_' + a.n);
   }
   const proxima = () => { const i = AULAS.indexOf(atual); abre(AULAS[i + 1], true); $('aula').scrollIntoView({ behavior: 'smooth' }); };
   $('proxBtn').addEventListener('click', proxima);
   $('acabouBtn').addEventListener('click', proxima);
-  $('tocar').addEventListener('click', () => { video.play().catch(() => {}); });
+  $('liberar').addEventListener('click', e => { e.preventDefault(); $('oferta').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-  video.addEventListener('play', () => { video.controls = true; $('tocar').hidden = true; $('acabou').hidden = true; aoEvento('tocou_aula_' + atual.n); });
-  const quartil = {};   // quanto de cada aula a pessoa já assistiu (25, 50, 75 ou 100)
+  const quartil = {};   // quanto de cada aula a pessoa já assistiu COM SOM (25, 50, 75 ou 100)
   const assistiu = (n, q) => {
     if ((quartil[n] || 0) >= q) return;
     quartil[n] = q;
@@ -276,24 +354,24 @@
     if (window.clarity) clarity('set', 'aula_' + n + '_pct', String(q).padStart(3, '0'));
   };
   video.addEventListener('timeupdate', () => {
-    if (!video.duration) return;
+    if (!video.duration || !atual.gratis) return;
     const p = video.currentTime / video.duration;
-    [25, 50, 75].forEach(q => { if (p * 100 >= q) assistiu(atual.n, q); });
+    if (!video.muted) [25, 50, 75].forEach(q => { if (p * 100 >= q) assistiu(atual.n, q); });
     if (p >= .9 && !vistas[atual.n]) { vistas[atual.n] = true; gravar('pcs_aulas_vistas', vistas); lista(); }
   });
   video.addEventListener('ended', () => {
-    vistas[atual.n] = true; gravar('pcs_aulas_vistas', vistas); lista();
-    video.controls = false; $('acabou').hidden = false;
-    assistiu(atual.n, 100);
+    if (!atual.gratis) return;
+    const comSom = !video.muted;
+    vistas[atual.n] = true; gravar('pcs_aulas_vistas', vistas);
+    if (comSom) assistiu(atual.n, 100); else aoEvento('terminou_aula_' + atual.n + '_sem_som');
+    pinta();
+    if (atual.n === 2) { abre(AULAS[2], false); return; }   // fim da aula 2: aparece a aula 3 trancada com a oferta
+    estado = 'fim'; lista(); mostra('acabou');
   });
 
   // abre a aula do endereço (#aula-2), ou a próxima que a pessoa ainda não viu
   const pedida = AULAS.find(a => location.hash === '#aula-' + a.n);
-  abre(pedida || (vistas[1] && !vistas[2] ? AULAS[1] : AULAS[0]), false);
-
-  document.querySelectorAll('[data-checkout]').forEach(a => { const u = CONFIG.checkout[a.dataset.checkout]; if (u) a.href = u; });
-  const zap = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensagemZap);
-  document.querySelectorAll('[data-zap]').forEach(a => { a.href = zap; });
+  abre(pedida || (vistas[1] && vistas[2] ? AULAS[2] : vistas[1] ? AULAS[1] : AULAS[0]), false);
 
   (() => {
     const q = new URLSearchParams(location.search);
@@ -362,7 +440,8 @@
 
     // ---- registra um passo (uma vez por visita) ----
     // ---- jornada (16/12/2026): a etapa mais longe a que a pessoa chegou e quanto da página ela rolou.
-    //      No Clarity viram os filtros "etapa" (ex.: 04_viu_planos) e "rolagem_pct" (000 a 100); no modo teste aparecem no quadro. ----
+    //      No Clarity viram os filtros "etapa" (ex.: 04_viu_planos) e "rolagem_pct" (000 a 100); no modo teste aparecem no quadro.
+    //      "tocou_aula_N" = a aula tocou COM SOM (sozinha ou depois do toque). Os quartis só contam com som. ----
     const ETAPAS = [['abriu', 'visitou'], ['tocou_aula_1', 'tocou_aula_1'], ['metade_aula_1', 'aula_1_50'], ['terminou_aula_1', 'terminou_aula_1'], ['tocou_aula_2', 'tocou_aula_2'], ['metade_aula_2', 'aula_2_50'], ['terminou_aula_2', 'terminou_aula_2'], ['viu_aula_trancada', 'abriu_aula_3'], ['viu_preco', 'viu_oferta'], ['clicou_plano', /^clicou_plano_/]];
     let etapaMax = -1;
     const etiqueta = (k, v) => { if (window.clarity) clarity('set', k, v); };
@@ -393,6 +472,7 @@
       if (feitos.has(nome)) return;
       feitos.add(nome);
       jornada(nome);
+      if (nome.startsWith('tocou_aula_')) etiqueta('som', 'ligado');
       if (window.clarity) clarity('event', nome);
       if (window.fbq) { fbq('trackCustom', nome); if (meta) fbq('track', meta.evento, meta.dados); }
       if (window.gtag && RASTREIO.ga4) gtag('event', nome);
@@ -402,6 +482,8 @@
     marca('funil_aulas');
     aoEvento = nome => marca(nome);
     marca('abriu_aula_' + atual.n);
+    if (estado === 'tocando') marca('tocou_aula_' + atual.n);
+    else if (estado === 'mudo') marca('aula_' + atual.n + '_comecou_sem_som');
 
     // até onde rolou e que partes apareceram na tela
     let maxRol = 0;
@@ -419,30 +501,31 @@
       const n = atual.n;
       if (e.target.closest('#acabouBtn')) marca('clicou_proxima_no_video_' + n);
       else if (e.target.closest('#proxBtn')) marca('clicou_proxima_no_cartao_' + n);
+      else if (e.target.closest('#liberar')) marca('clicou_liberar_aula_' + n);
       else { const b = e.target.closest('.aula'); if (b) marca('clicou_lista_aula_' + b.dataset.n); }
     }, true);
 
-    document.querySelectorAll('[data-zap]').forEach(a => a.addEventListener('click', () => marca('clicou_whatsapp', { evento: 'Contact', dados: { content_name: 'WhatsApp da loja' } })));
-
-    // botão de compra: registra o clique e leva a origem até a Kiwify (src termina em "_aulas")
+    // botões de compra: registram o clique e levam a origem até a Kiwify (src termina em "_aulas")
     document.querySelectorAll('[data-checkout]').forEach(a => {
+      const u0 = CONFIG.checkout[a.dataset.checkout];
+      if (u0) {
+        a.href = u0;
+        try {
+          const u = new URL(u0);
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (origem[k]) u.searchParams.set(k, origem[k]); });
+          u.searchParams.set('src', [origem.utm_source, origem.utm_campaign, 'aulas'].filter(Boolean).join('_'));
+          u.searchParams.set('sck', vid);
+          a.href = u.toString();
+        } catch (e) {}
+      }
       a.addEventListener('click', e => {
-        if (!CONFIG.checkout.aulas67) { e.preventDefault(); return; }
-        marca('clicou_plano_67', { evento: 'InitiateCheckout', dados: { value: 67, currency: 'BRL', content_name: 'sem_piscineiro_aulas' } });
+        if (!u0) { e.preventDefault(); return; }
+        marca(a.dataset.lugar === 'embaixo' ? 'clicou_plano_67_embaixo' : 'clicou_plano_67', { evento: 'InitiateCheckout', dados: { value: 67, currency: 'BRL', content_name: 'sem_piscineiro_aulas' } });
         if ((RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
           e.preventDefault();
           setTimeout(() => { location.href = a.href; }, 200);
         }
       });
-      try {
-        const u = new URL(a.href);
-        if (/(^|\.)kiwify\.com\.br$/.test(u.hostname)) {
-          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (origem[k]) u.searchParams.set(k, origem[k]); });
-          u.searchParams.set('src', [origem.utm_source, origem.utm_campaign, 'aulas'].filter(Boolean).join('_'));
-          u.searchParams.set('sck', vid);
-          a.href = u.toString();
-        }
-      } catch (e) {}
     });
 
     let ativo = 0;

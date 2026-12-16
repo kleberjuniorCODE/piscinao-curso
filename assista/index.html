@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Assista antes de decidir · Piscina Sem Piscineiro</title>
+<meta name="description" content="Por que a piscina continua verde mesmo jogando produto, e como cuidar dela em 15 minutos por semana.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Por que a piscina continua verde, mesmo jogando produto">
+<meta property="og:description" content="Vídeo de uma loja de piscinas de Araçatuba-SP.">
+<meta property="og:image" content="https://metodo.piscinao.com/assista/video/vsl.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Página da VSL (16/12/2026). O vídeo começa sozinho e sem som quando aparece na tela; um toque liga o som
+     e ele recomeça do início. Não aparece o tempo do vídeo: a barra embaixo anda rápido no começo e devagar no fim
+     (pedido do dono). O botão logo embaixo leva para /aulas/. Visual de piscina igual ao da página principal:
+     logo da loja com a boia, água azul com azulejos e onda. Sem emojis e sem WhatsApp. */
+  :root{
+    --marinho:#072a47; --tinta:#0b2f4f; --texto:#22394d; --cinza:#4f6679; --linha:#d3e6f4;
+    --amarelo:#ffd84a; --piscina:#0077d9; --fundo:#dcefFB; --agua-50:#eaf7fe;
+    --laranja:#e9600b; --laranja-esc:#c44f05;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--fundo); color:var(--texto); font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:19px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  h1, h2{ margin:0; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+  p{ margin:0 0 12px; }
+  button{ font:inherit; }
+  .wrap{ max-width:540px; margin:0 auto; padding:0 14px; }
+
+  /* cabeçalho: o logo da loja (boia + PISCINÃO) */
+  .topo{ background:#fff; }
+  .topo a{ display:flex; justify-content:center; padding:12px 0 11px; }
+  .topo img{ height:32px; width:auto; }
+  /* a borda de pedra da piscina */
+  .borda{ height:12px; background:repeating-linear-gradient(90deg,#f1ebdf 0 46px,#ddd4c3 46px 48px); box-shadow:inset 0 -3px 0 rgba(7,42,71,.1); }
+
+  /* água azul com azulejos e onda (igual ao topo da página principal) */
+  .agua{ position:relative; overflow:hidden; isolation:isolate; color:#fff; padding:20px 0 66px;
+    background:linear-gradient(180deg,#0a7bce 0%,#0a74c6 55%,#0a6cbd 100%); }
+  .agua::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px); background-size:40px 40px; }
+  .agua::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(120% 60% at 50% -10%, rgba(143,228,248,.35), transparent 60%); }
+  .onda{ position:absolute; left:0; bottom:-1px; width:100%; height:46px; z-index:1; }
+  .selo{ display:table; margin:0 auto 12px; background:var(--amarelo); color:var(--marinho); padding:6px 14px; border-radius:99px; font-size:14px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+  .agua h1{ color:#fff; text-align:center; font-size:clamp(24px,6.4vw,30px); margin:0 0 16px; }
+  .agua h1 span{ color:var(--amarelo); }
+
+  /* player em pé (9:16), com moldura branca, cabe na tela do celular */
+  .tela-video{ position:relative; width:min(100%, calc(64vh * 9 / 16)); aspect-ratio:9/16; margin:0 auto; border-radius:18px; overflow:hidden;
+    background:#06233b; border:4px solid #fff; box-shadow:0 20px 44px rgba(3,30,60,.35); -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
+  @supports (height:1svh){ .tela-video{ width:min(100%, calc(64svh * 9 / 16)); } }
+  .tela-video video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#06233b; }
+  .tela-video [hidden]{ display:none !important; }
+
+  /* "seu vídeo já começou": fica no alto, longe da legenda gravada no vídeo (faixa de 60-70% da altura) */
+  .som{ position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:17% 12px 0; border:0; background:transparent; cursor:pointer; color:#fff; }
+  .som-caixa{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 20px 13px; border-radius:18px; background:var(--laranja);
+    box-shadow:0 4px 0 var(--laranja-esc), 0 12px 28px rgba(0,0,0,.35); font-weight:800; font-size:19px; line-height:1.2; text-align:center; animation:chama 1.8s ease-in-out infinite; }
+  .som-caixa small{ font-size:16px; font-weight:700; }
+  @keyframes chama{ 50%{ transform:scale(1.05); } }
+
+  /* play / continuar: acima do meio, para não tampar a legenda */
+  .tocar{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:0 0 34%; border:0; background:rgba(6,35,59,.3); color:#fff; cursor:pointer; font-weight:800; font-size:20px; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  .tocar i{ display:flex; align-items:center; justify-content:center; width:88px; height:88px; border-radius:50%; background:var(--laranja); box-shadow:0 4px 0 var(--laranja-esc), 0 8px 20px rgba(0,0,0,.3); }
+  .tocar small{ font-size:16px; font-weight:700; }
+
+  .aviso{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:18px; background:rgba(6,35,59,.9); color:#fff; text-align:center; }
+  .aviso b{ font-size:21px; line-height:1.3; }
+  .aviso .btn{ min-height:58px; font-size:20px; margin:0; }
+  .aviso .link{ border:0; background:none; color:#cfe6f7; text-decoration:underline; font-size:17px; cursor:pointer; padding:6px; }
+
+  /* a barra de progresso: rápida no começo, devagar no fim. Não dá para arrastar e não mostra o tempo. */
+  .barra-video{ position:absolute; left:0; right:0; bottom:0; height:8px; background:rgba(255,255,255,.3); pointer-events:none; }
+  .barra-video i{ display:block; height:100%; width:100%; background:var(--laranja); transform:scaleX(0); transform-origin:left center; }
+
+  .btn{ display:flex; width:100%; min-height:64px; align-items:center; justify-content:center; gap:10px; padding:14px 20px; border-radius:14px; border:0; margin:18px 0 0;
+    background:var(--laranja); color:#fff; text-decoration:none; font:800 21px/1.2 'Plus Jakarta Sans',sans-serif; text-align:center; cursor:pointer;
+    box-shadow:0 4px 0 var(--laranja-esc), 0 10px 22px rgba(120,40,0,.3); }
+  .btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--laranja-esc); }
+  .btn-obs{ font-size:16px; color:#e3f3ff; margin:12px 0 0; text-align:center; font-weight:600; }
+  .agua .btn{ max-width:420px; margin:20px auto 0; }
+
+  /* fim da página: o treinamento completo */
+  main{ padding-top:8px; }
+  .cartao{ background:#fff; border-radius:22px; padding:20px 18px; margin:0 0 16px; box-shadow:0 1px 2px rgba(7,42,71,.06), 0 8px 22px rgba(7,42,71,.08); }
+  .completo{ display:flex; align-items:center; gap:14px; }
+  .completo img{ flex:none; width:92px; height:auto; filter:drop-shadow(0 6px 10px rgba(7,42,71,.25)); }
+  .completo h2{ color:var(--tinta); font-size:21px; margin:0 0 4px; }
+  .completo p{ margin:0; font-size:16px; color:var(--cinza); }
+  .btn.sec{ background:#fff; color:#c2500a; border:2px solid var(--laranja); box-shadow:none; min-height:60px; }
+
+  footer{ text-align:center; color:var(--cinza); font-size:14px; line-height:1.5; padding:6px 10px 26px; }
+  footer a{ color:var(--tinta); }
+  @media (prefers-reduced-motion:reduce){ .som-caixa{ animation:none; } }
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a href="./" aria-label="Piscinão"><img src="/assets/logo-piscinao.svg" alt="Piscinão" width="128" height="32"></a>
+</header>
+<div class="borda" aria-hidden="true"></div>
+
+<section class="agua">
+  <div class="wrap">
+    <span class="selo">Assista com o som ligado</span>
+    <h1>Por que a piscina continua <span>verde</span>, mesmo jogando produto</h1>
+    <div class="tela-video" id="tela">
+      <video id="video" playsinline preload="auto" poster="video/vsl.jpg" src="video/vsl.mp4" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
+      <button class="som" id="som" type="button" hidden aria-label="Ligar o som do vídeo">
+        <span class="som-caixa"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#fff" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>Seu vídeo já começou<small>Toque para ouvir</small></span>
+      </button>
+      <button class="tocar" id="tocar" type="button" hidden aria-label="Assistir o vídeo"><i><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></i><span id="tocarTxt">Assistir o vídeo</span><small id="tocarObs">Ligue o som</small></button>
+      <div class="aviso" id="retomar" hidden>
+        <b>Você já começou a assistir este vídeo</b>
+        <button class="btn" id="continuar" type="button">Continuar de onde parei</button>
+        <button class="link" id="doInicio" type="button">Ver do início</button>
+      </div>
+      <div class="aviso" id="acabou" hidden>
+        <b>Agora assista às 2 aulas grátis do treinamento</b>
+        <a class="btn" data-aulas="fim" href="../aulas/">Assistir às 2 aulas grátis</a>
+        <button class="link" id="rever" type="button">Ver o vídeo de novo</button>
+      </div>
+      <div class="barra-video" id="barra" hidden><i></i></div>
+    </div>
+    <a class="btn" data-aulas="embaixo" href="../aulas/">Assistir às 2 aulas grátis</a>
+    <p class="btn-obs">São 2 aulas curtas do treinamento.<br>De graça e sem cadastro.</p>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34 C240,62 480,8 720,30 C960,52 1200,14 1440,32 L1440,70 L0,70 Z" fill="#dcefFB" opacity=".45"/><path d="M0,46 C260,22 500,66 740,44 C980,22 1220,60 1440,42 L1440,70 L0,70 Z" fill="#dcefFB"/></svg>
+</section>
+
+<main class="wrap">
+  <section class="cartao">
+    <div class="completo">
+      <img src="../assets/caixa-treinamento.webp" alt="Treinamento Piscina Sem Piscineiro" width="92" height="119" loading="lazy">
+      <div>
+        <h2>Já quer o treinamento completo?</h2>
+        <p>Todas as aulas, no celular.</p>
+      </div>
+    </div>
+    <a class="btn sec" data-checkout="aulas67" href="#topo">Quero o treinamento completo</a>
+  </section>
+</main>
+
+<footer>
+  Piscinão Soluções · Avenida Saudade, 886 · Araçatuba-SP, desde 2002<br>
+  <a href="https://www.instagram.com/piscinaosolucoes/">@piscinaosolucoes</a>
+</footer>
+
+<script src="/rastreio-config.js"></script>
+<script>
+  /* ========= TROQUE AQUI ========= */
+  const CONFIG = {
+    aulas: '/aulas/',                                                     // página das 2 aulas grátis
+    checkout: { aulas67: 'https://pay.kiwify.com.br/69ov2Yp' }            // oferta de R$ 67 (a mesma do fim das aulas grátis)
+  };
+  /* RASTREIO: os códigos ficam em /rastreio-config.js (um arquivo só para todas as páginas). Um código colado aqui vale mais que o de lá. */
+  const RASTREIO = { clarity: '', pixelMeta: '', ga4: '' };
+  Object.entries(window.PCS_RASTREIO || {}).forEach(([k, v]) => { if (v && !RASTREIO[k]) RASTREIO[k] = String(v).trim(); });
+  /* =============================== */
+
+  const $ = id => document.getElementById(id);
+  const video = $('video'), tela = $('tela'), barra = $('barra');
+  const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let aoEvento = () => {};
+
+  // ---- a barra: anda rápido no começo e devagar no fim (metade da barra em ~1/5 do vídeo) ----
+  const BARRA = p => { const k = .002, a = .35; p = Math.max(0, Math.min(1, p)); return (Math.pow(p + k, a) - Math.pow(k, a)) / (Math.pow(1 + k, a) - Math.pow(k, a)); };
+  const pinta = () => { if (video.duration) barra.firstElementChild.style.transform = 'scaleX(' + (video.ended ? 1 : BARRA(video.currentTime / video.duration)).toFixed(4) + ')'; };
+  (function laco(){ if (!video.paused) pinta(); requestAnimationFrame(laco); })();
+  video.addEventListener('seeked', pinta);
+
+  // ---- o player ----
+  // estados: inicio, tentando, mudo (começou sozinho sem som), parado (o celular não deixou começar), tocando, pausado, retomar, fim
+  let estado = 'inicio';
+  const capas = ['som', 'tocar', 'retomar', 'acabou'];
+  const mostra = q => capas.forEach(id => { $(id).hidden = id !== q; });
+  const mudo = sim => { video.muted = sim; if (sim) video.setAttribute('muted', ''); else video.removeAttribute('muted'); };
+
+  function comecaSozinho(){
+    if (estado !== 'inicio') return;
+    estado = 'tentando';
+    mudo(false);   // no computador às vezes dá para começar com som
+    video.play().then(() => { estado = 'tocando'; mostra(null); barra.hidden = false; aoEvento('tocou_vsl'); etiquetaSom(); })
+      .catch(() => {
+        mudo(true);
+        video.play().then(() => { estado = 'mudo'; mostra('som'); barra.hidden = false; aoEvento('video_comecou_sozinho'); })
+          .catch(() => { estado = 'parado'; mostra('tocar'); aoEvento('autoplay_bloqueado'); });
+      });
+  }
+  function ligaSom(desde){
+    mudo(false);
+    if (typeof desde === 'number') { try { video.currentTime = desde; } catch (e) {} }
+    estado = 'tocando'; mostra(null); barra.hidden = false; pinta();
+    video.play().catch(() => { estado = 'parado'; mostra('tocar'); });
+    aoEvento('tocou_vsl'); etiquetaSom();
+  }
+  let etiquetaSom = () => {};
+
+  $('som').addEventListener('click', () => ligaSom(0));                       // começa de novo, agora com som
+  $('tocar').addEventListener('click', () => { if (estado === 'pausado') { estado = 'tocando'; mostra(null); video.play().catch(() => {}); } else ligaSom(); });
+  $('rever').addEventListener('click', () => ligaSom(0));
+  tela.addEventListener('click', e => {                                         // tocar no vídeo pausa
+    if (e.target === video && estado === 'tocando') { video.pause(); }
+  });
+  tela.addEventListener('contextmenu', e => e.preventDefault());
+  video.addEventListener('pause', () => {
+    if (estado === 'tocando' && !video.ended) {
+      estado = 'pausado';
+      $('tocarTxt').textContent = 'Continuar o vídeo'; $('tocarObs').textContent = 'Toque para continuar';
+      mostra('tocar'); aoEvento('pausou_vsl');
+    }
+  });
+  video.addEventListener('play', () => { if (estado === 'pausado' || estado === 'parado') { estado = 'tocando'; mostra(null); } });
+
+  // quem já viu um pedaço com som escolhe: continuar ou ver do início
+  const parou = ler('pcs_vsl_parou') || 0;
+  if (parou > 15) {
+    estado = 'retomar'; mostra('retomar');
+    $('continuar').addEventListener('click', () => { aoEvento('continuou_de_onde_parou'); ligaSom(parou); });
+    $('doInicio').addEventListener('click', () => { aoEvento('viu_do_inicio'); ligaSom(0); });
+  }
+
+  // começa sozinho quando metade do vídeo aparece na tela; sem som, pausa se sair da tela
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      const visivel = es[0].isIntersecting;
+      if (visivel && estado === 'inicio') comecaSozinho();
+      else if (estado === 'mudo') { if (visivel) video.play().catch(() => {}); else video.pause(); }
+    }, { threshold: .5 }).observe(tela);
+  } else comecaSozinho();
+
+  // quanto foi assistido COM SOM (25, 50, 75, 100) e onde a pessoa parou
+  const quartil = { v: 0 };
+  const assistiu = q => {
+    if (quartil.v >= q) return;
+    quartil.v = q;
+    aoEvento(q === 100 ? 'terminou_vsl' : 'vsl_' + q);
+    if (window.clarity) clarity('set', 'vsl_pct', String(q).padStart(3, '0'));
+  };
+  let gravouEm = 0;
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration || video.muted) return;
+    const p = video.currentTime / video.duration;
+    [25, 50, 75].forEach(q => { if (p * 100 >= q) assistiu(q); });
+    if (Math.abs(video.currentTime - gravouEm) > 5) { gravouEm = video.currentTime; gravar('pcs_vsl_parou', video.currentTime < video.duration - 10 ? Math.floor(video.currentTime) : 0); }
+  });
+  video.addEventListener('ended', () => {
+    const comSom = !video.muted;
+    estado = 'fim'; pinta(); mostra('acabou');
+    if (comSom) { gravar('pcs_vsl_parou', 0); assistiu(100); } else aoEvento('terminou_vsl_sem_som');
+  });
+
+  (() => {
+    const q = new URLSearchParams(location.search);
+
+    // ---- de onde a pessoa veio (igual às outras páginas) ----
+    const ua = navigator.userAgent;
+    const app = /Instagram/i.test(ua) ? 'instagram' : /FBAN|FBAV/i.test(ua) ? 'facebook' : 'navegador';
+    const desta = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (q.get(k)) desta[k] = q.get(k).slice(0, 60); });
+    let ref = document.referrer;
+    try { const r = sessionStorage.getItem('pcs_ref'); if (r !== null) ref = r; } catch (e) {}
+    if (!desta.utm_source && ref) {
+      try { const h = new URL(ref).hostname.replace(/^www\./, ''); if (h !== location.hostname) { desta.utm_source = h; desta.utm_medium = 'link'; } } catch (e) {}
+    }
+    if (!desta.utm_source && app !== 'navegador') { desta.utm_source = app; desta.utm_medium = 'app'; }
+    let primeira = ler('pcs_origem');
+    if (!primeira || Date.now() - primeira.t > 30 * 864e5) {
+      primeira = Object.assign({ utm_source: 'direto', utm_medium: 'nenhum' }, desta, { t: Date.now() });
+      gravar('pcs_origem', primeira);
+    }
+    const origem = desta.utm_source ? desta : primeira;
+    let vid = ler('pcs_vid');
+    if (!vid) { vid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); gravar('pcs_vid', vid); }
+    const visitas = (ler('pcs_visitas') || 0) + 1; gravar('pcs_visitas', visitas);
+
+    // ---- os botões das aulas levam a origem junto, com utm_content=vsl (chega até a Kiwify) ----
+    const destino = new URL(CONFIG.aulas, location.href);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach(k => { if (origem[k]) destino.searchParams.set(k, origem[k]); });
+    destino.searchParams.set('utm_content', 'vsl');
+    if (q.has('teste')) destino.searchParams.set('teste', '');
+    document.querySelectorAll('[data-aulas]').forEach(a => { a.href = destino.pathname + destino.search; });
+
+    // ---- o botão do treinamento completo vai para a mesma oferta de R$ 67 (src termina em "_vsl") ----
+    document.querySelectorAll('[data-checkout]').forEach(a => {
+      const u0 = CONFIG.checkout[a.dataset.checkout]; if (!u0) return;
+      try {
+        const u = new URL(u0);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach(k => { if (origem[k]) u.searchParams.set(k, origem[k]); });
+        u.searchParams.set('utm_content', 'vsl');
+        u.searchParams.set('src', [origem.utm_source, origem.utm_campaign, 'vsl'].filter(Boolean).join('_'));
+        u.searchParams.set('sck', vid);
+        a.href = u.toString();
+      } catch (e) { a.href = u0; }
+    });
+
+    // ---- liga as ferramentas que tiverem código ----
+    if (RASTREIO.clarity) {
+      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', RASTREIO.clarity);
+      clarity('identify', vid);
+      clarity('set', 'funil', 'vsl');
+      clarity('set', 'origem', origem.utm_source);
+      clarity('set', 'meio', origem.utm_medium || '');
+      if (origem.utm_campaign) clarity('set', 'campanha', origem.utm_campaign);
+      clarity('set', 'app', app);
+      clarity('set', 'visita_numero', String(visitas));
+    }
+    if (RASTREIO.pixelMeta) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', RASTREIO.pixelMeta);
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', { content_name: 'VSL Piscina Sem Piscineiro' });
+    }
+    if (RASTREIO.ga4) {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + RASTREIO.ga4; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', RASTREIO.ga4, { funil: 'vsl' });
+    }
+    if (RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) {
+      const f = document.querySelector('footer');
+      if (f) f.insertAdjacentHTML('beforeend', '<br><small>Esta página usa ferramentas de medição (Microsoft Clarity e Meta) para entender como ela é usada.</small>');
+    }
+
+    // ---- modo teste: quadro com cada passo (?teste) ----
+    let quadro = null;
+    if (q.has('teste')) {
+      quadro = document.createElement('div');
+      quadro.style.cssText = 'position:fixed;left:8px;top:8px;z-index:9999;max-width:280px;max-height:45vh;overflow:auto;background:rgba(11,47,79,.94);color:#fff;font:12px/1.45 monospace;padding:8px 10px;border-radius:8px;pointer-events:none';
+      const linha = t => { const d = document.createElement('div'); d.textContent = t; quadro.appendChild(d); quadro.scrollTop = quadro.scrollHeight; };
+      quadro.linha = linha;
+      document.body.appendChild(quadro);
+      linha('RASTREIO (modo teste) · VSL');
+      linha('origem: ' + origem.utm_source + ' / ' + (origem.utm_medium || '-') + ' / ' + (origem.utm_campaign || '-'));
+      linha('ligado: ' + (['clarity', 'pixelMeta', 'ga4'].filter(k => RASTREIO[k]).join(', ') || 'nada (sem códigos)'));
+      linha('botão leva para: ' + destino.pathname + destino.search);
+    }
+
+    // ---- jornada: a etapa mais longe a que a pessoa chegou (filtro "etapa" no Clarity) e quanto rolou ("rolagem_pct") ----
+    const ETAPAS = [['abriu', 'visitou'], ['comecou_sem_som', 'video_comecou_sozinho'], ['ligou_som', 'tocou_vsl'], ['video_25', 'vsl_25'], ['video_50', 'vsl_50'], ['video_75', 'vsl_75'], ['terminou_video', 'terminou_vsl'], ['clicou_aulas', /^clicou_aulas_/], ['clicou_comprar', /^clicou_plano_/]];
+    let etapaMax = -1;
+    const etiqueta = (k, v) => { if (window.clarity) clarity('set', k, v); };
+    if (quadro) etiqueta('visita_de_teste', 'sim');   // as visitas abertas com ?teste ficam marcadas, para sair da conta
+    etiquetaSom = () => etiqueta('som', 'ligado');
+    function jornada(nome){
+      const i = ETAPAS.findIndex(([, t]) => typeof t === 'string' ? nome === t : t.test(nome));
+      if (i > etapaMax) {
+        etapaMax = i;
+        const e = String(i + 1).padStart(2, '0') + '_' + ETAPAS[i][0];
+        etiqueta('etapa', e);
+        if (quadro) quadro.linha('> etapa ' + e);
+      }
+    }
+    let rolPct = 0, rolEsperando = false;
+    addEventListener('scroll', () => {
+      if (rolEsperando) return;
+      rolEsperando = true;
+      requestAnimationFrame(() => {
+        rolEsperando = false;
+        const alto = document.documentElement.scrollHeight - innerHeight;
+        const b = alto > 0 ? Math.min(100, Math.floor(scrollY / alto * 10 + 0.02) * 10) : 100;
+        if (b > rolPct) { rolPct = b; etiqueta('rolagem_pct', String(b).padStart(3, '0')); if (quadro) quadro.linha('> rolou ' + b + '%'); }
+      });
+    }, { passive: true });
+
+    const feitos = new Set();
+    const marca = (nome, meta) => {
+      if (feitos.has(nome)) return;
+      feitos.add(nome);
+      jornada(nome);
+      if (window.clarity) clarity('event', nome);
+      if (window.fbq) { fbq('trackCustom', nome); if (meta) fbq('track', meta.evento, meta.dados); }
+      if (window.gtag && RASTREIO.ga4) gtag('event', nome);
+      if (quadro) quadro.linha('+ ' + nome + (meta ? ' (' + meta.evento + ')' : ''));
+    };
+    marca('visitou');
+    marca('funil_vsl');
+    if (parou > 15) marca('voltou_com_video_parado');
+    aoEvento = nome => marca(nome);
+    if (estado === 'mudo') marca('video_comecou_sozinho');
+    else if (estado === 'tocando') { marca('tocou_vsl'); etiquetaSom(); }
+    else if (estado === 'parado') marca('autoplay_bloqueado');
+
+    // botões: registra o clique antes de sair da página
+    const sai = (a, e) => {
+      if ((RASTREIO.clarity || RASTREIO.pixelMeta || RASTREIO.ga4) && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        setTimeout(() => { location.href = a.href; }, 200);
+      }
+    };
+    document.querySelectorAll('[data-aulas]').forEach(a => a.addEventListener('click', e => {
+      marca('clicou_aulas_' + a.dataset.aulas + (video.currentTime > 0 && !video.ended && !video.muted ? '_com_video_em_' + Math.round(video.currentTime / video.duration * 100) + 'pct' : ''));
+      sai(a, e);
+    }));
+    document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
+      if (!/^https:/.test(a.href)) { e.preventDefault(); return; }
+      marca('clicou_plano_67_vsl', { evento: 'InitiateCheckout', dados: { value: 67, currency: 'BRL', content_name: 'sem_piscineiro_vsl' } });
+      sai(a, e);
+    }));
+
+    let ativo = 0;
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      ativo += 5;
+      [[15, 'ficou_15s'], [45, 'ficou_45s'], [120, 'ficou_2min'], [300, 'ficou_5min']].forEach(([s, nome]) => { if (ativo >= s) marca(nome); });
+    }, 5000);
+  })();
+</script>
+</body>
+</html>
