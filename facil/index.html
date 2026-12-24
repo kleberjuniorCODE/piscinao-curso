@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  // Página desligada por enquanto (pedido do dono em 24/12/2026: só a VSL rodando). Nada foi apagado.
+  // Para ligar de novo, troque SO_VSL para false aqui e na página principal. Para só olhar: ?funil=b.
+  (function () {
+    var SO_VSL = true;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (SO_VSL && !q.get('funil')) { if (sessionStorage.getItem('pcs_ref') === null) sessionStorage.setItem('pcs_ref', document.referrer); location.replace((q.has('cristalina') ? '/' : '/assista/') + location.search + location.hash); }
+    } catch (e) {}
+  })();
+</script>
 <meta name="theme-color" content="#dcefFB">
 <title>Piscina Sem Piscineiro · Piscinão</title>
 <meta name="description" content="Treinamento em vídeo para cuidar da sua piscina sozinho. Feito por uma loja de piscinas de Araçatuba-SP.">

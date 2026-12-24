@@ -4,13 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-  // Teste dos funis (A/B desde 13/12/2026, C desde 13/12/2026 à noite): cada pessoa é sorteada na primeira visita,
-  // um terço para cada: A fica aqui, B vai para a página simples (/facil/) e C vai para o quiz (/diagnostico/).
-  // O sorteio fica guardado no navegador. Para ver um de propósito: ?funil=a, ?funil=b ou ?funil=c no fim do endereço.
+  // SÓ A VSL (pedido do dono em 24/12/2026): quem abre o endereço vai para o vídeo em /assista/ e, de lá, para as aulas.
+  // O sorteio A/B/C está desligado, não apagado: para voltar, troque SO_VSL para false aqui, em /facil/ e em /diagnostico/.
+  // Para ver as páginas antigas: ?funil=a, ?funil=b ou ?funil=c. Quem tem o link antigo do guia (?cristalina) continua nesta página.
   (function () {
+    var SO_VSL = true;
     try {
-      var ok = { a: 1, b: 1, c: 1 };
-      var f = new URLSearchParams(location.search).get('funil');
+      var q = new URLSearchParams(location.search), ok = { a: 1, b: 1, c: 1 }, f = q.get('funil');
+      if (SO_VSL && !ok[f]) {
+        if (q.has('cristalina')) return;
+        if (!q.get('utm_source') && (/Instagram/i.test(navigator.userAgent) || /instagram\.com/i.test(document.referrer))) {
+          q.set('utm_source', 'instagram'); q.set('utm_medium', 'link'); q.set('utm_campaign', 'metodo');
+        }
+        sessionStorage.setItem('pcs_ref', document.referrer);
+        var busca = q.toString();
+        location.replace('/assista/' + (busca ? '?' + busca : '') + location.hash);
+        return;
+      }
+      // Teste dos funis (13/12 a 24/12/2026): um terço para cada. A fica aqui, B vai para /facil/ e C vai para o quiz (/diagnostico/).
       if (!ok[f]) f = localStorage.getItem('pcs_funil');
       if (!ok[f]) { var r = Math.random(); f = r < 1 / 3 ? 'a' : r < 2 / 3 ? 'b' : 'c'; }
       localStorage.setItem('pcs_funil', f);
